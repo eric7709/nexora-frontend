@@ -1,6 +1,7 @@
 'use client';
 import { toast } from 'sonner';
 import Button from '@/shared/ui/Button';
+import { useCan } from '@/features/auth/hooks/useCan';
 import { useCreatePurchase } from '@/features/purchase/hooks/useCreatePurchase';
 import { usePurchasesByOrder } from '@/features/purchase/hooks/usePurchasesByOrder';
 import { useUpdatePurchase } from '@/features/purchase/hooks/useUpdatePurchase';
@@ -12,6 +13,7 @@ export default function Purchases({ orderId, items }: { orderId: number; items: 
   const purchases = usePurchasesByOrder(orderId);
   const create = useCreatePurchase();
   const update = useUpdatePurchase();
+  const can = useCan();
   const rows = purchases.data ?? [];
   const missing = items.filter((i) => !rows.some((p) => p.materialName === i.materialName));
   const fail = (error: unknown) => toast.error(getApiErrorMessage(error));
@@ -44,7 +46,7 @@ export default function Purchases({ orderId, items }: { orderId: number; items: 
           <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
             <span className="font-semibold">{p.materialName}</span>
             <span className="text-[#5B6475]">{money(p.estimatedCost ?? 0)} · {text(p.status)}</span>
-            {p.status !== 'PURCHASED' && (
+            {can('buyMaterials') && p.status !== 'PURCHASED' && (
               <Button size="sm" disabled={update.isPending}
                 onClick={() => update.mutate({
                   id: p.id,

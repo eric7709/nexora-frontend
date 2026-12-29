@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { useRespondMaterialRequest, useMarkRequestPurchased, type MaterialRequest } from '@/features/money';
 import Button from '@/shared/ui/Button';
+import { useCan } from '@/features/auth/hooks/useCan';
 import Modal from '@/shared/ui/Modal';
 import Input from '@/shared/ui/Input';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
@@ -17,6 +18,7 @@ export default function MaterialRequestCard({ request, canRespond, canPurchase }
   const [rejecting, setRejecting] = useState(false);
   const [uploading, setUploading] = useState(false);
   const buy = useMarkRequestPurchased();
+  const can = useCan();
   const [confirming, setConfirming] = useState(false);
   const purchase = () => buy.mutate(request.id, {
     onSuccess: () => { toast.success('Extra materials marked as purchased'); setConfirming(false); },
@@ -48,7 +50,7 @@ export default function MaterialRequestCard({ request, canRespond, canPurchase }
       <p className="flex justify-between font-extrabold text-[#14213D]"><span>Total</span><span>{money(request.total)}</span></p>
       <div className="flex flex-wrap items-center gap-3">
         {request.receiptUrl && <a href={request.receiptUrl} target="_blank" rel="noreferrer" className="font-semibold text-[#2F5BEA] hover:underline">View receipt</a>}
-        {canPurchase && request.status === 'PAID' && !request.purchasedAt && (
+        {canPurchase && can('buyMaterials') && request.status === 'PAID' && !request.purchasedAt && (
           <Button size="sm" className="ml-auto" onClick={() => setConfirming(true)}>Mark as purchased</Button>
         )}
       </div>

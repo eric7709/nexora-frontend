@@ -63,19 +63,21 @@ export default function PurchaseScreen({ id }: { id: number }) {
         )}
       </section>
       <section className={`${CARD} space-y-3 p-5 text-[13px]`}>
-        {orderStatus === 'PAYMENT_DISBURSED' ? (
+        {orderStatus === 'PAYMENT_DISBURSED' && can('buyMaterials') ? (
           <>
             <label className="flex items-start gap-2 text-[#14213D]">
               <input type="checkbox" className="mt-1" checked={checked} disabled={busy} onChange={(e) => setChecked(e.target.checked)} />
               I have checked the list and bought all of these materials. This cannot be undone.
             </label>
-            <Button fullWidth disabled={!checked || !can('buyMaterials')} isLoading={busy} loadingText="Saving" onClick={confirm}>
+            <Button fullWidth disabled={!checked} isLoading={busy} loadingText="Saving" onClick={confirm}>
               Confirm purchase
             </Button>
           </>
         ) : (
           <p className="text-[#5B6475]">
-            {reached(orderStatus, 'MATERIALS_PURCHASED') ? 'These materials have been purchased.' : 'Funds have not been released for this order yet.'}
+            {reached(orderStatus, 'MATERIALS_PURCHASED') ? 'These materials have been purchased.'
+              : orderStatus === 'PAYMENT_DISBURSED' ? 'Waiting for Procurement to buy these materials.'
+              : 'Funds have not been released for this order yet.'}
           </p>
         )}
       </section>

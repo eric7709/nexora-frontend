@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo } from 'react';
 import { useSearchProductionOrders } from '@/features/productionOrder/hooks/useSearchProductionOrders';
+import { useCan } from '@/features/auth/hooks/useCan';
 import { useMaterialRequests } from '@/features/money';
 import type { ProductionOrderResponseDTO } from '@/features/productionOrder/types';
 import type { PageResponse } from '@/features/common/types';
@@ -13,6 +14,7 @@ import { useMaterialFilters } from './useMaterialFilters';
 
 export default function MaterialsScreen() {
   const { f, set } = useMaterialFilters();
+  const can = useCan();
   const all = useSearchProductionOrders({ search: f.search || undefined, limit: 200, sortBy: 'id', sortDirection: f.order });
   // Orders with a paid extra request that has not been bought.
   const toBuy = new Set((useMaterialRequests().data ?? []).filter((r) => r.status === 'PAID' && !r.purchasedAt).map((r) => r.orderId));
@@ -65,6 +67,8 @@ export default function MaterialsScreen() {
                   <td className="px-5 py-3">
                     {stage(o) === 'PURCHASED' ? (
                       <span className="rounded bg-[#ECFDF3] px-2.5 py-1 text-[11px] font-bold text-[#067647]">Purchased</span>
+                    ) : !can('buyMaterials') ? (
+                      <span className="text-[11px] font-bold text-[#5B6475]">Awaiting procurement</span>
                     ) : (
                       <Link href={`/materials/${o.id}`} className="inline-block rounded-lg bg-[#2F5BEA] px-3 py-1.5 text-xs font-semibold text-white">
                         {reached(o.orderStatus, 'MATERIALS_PURCHASED') ? 'Buy extra materials' : 'Mark purchased'}
