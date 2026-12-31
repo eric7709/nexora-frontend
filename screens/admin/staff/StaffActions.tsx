@@ -53,12 +53,12 @@ export default function StaffActions({ member }: { member: Member }) {
 
   return (
     <div className="flex justify-end gap-1">
-      <button type="button" aria-label={`Edit ${member.fullName}`} title="Edit" className={`${ICON} btn-green`}
+      <button type="button" aria-label={`Edit ${member.fullName}`} title="Edit" className={`${ICON} bg-[#16A34A]`}
         onClick={() => { setForm(member); setBirthday({ month: String(member.birthMonth ?? ''), day: String(member.birthDay ?? '') }); setOpen('edit'); }}>
         <Pencil size={14} />
       </button>
       <button type="button" aria-label={`${status} ${member.fullName}`} title={status}
-        className={`${ICON} ${member.active ? 'bg-[#B54708]' : 'btn-blue'}`} onClick={() => setOpen('status')}>
+        className={`${ICON} ${member.active ? 'bg-[#B54708]' : 'bg-[#2F5BEA]'}`} onClick={() => setOpen('status')}>
         {member.active ? <UserX size={14} /> : <UserCheck size={14} />}
       </button>
       <button type="button" aria-label={`Delete ${member.fullName}`} title="Delete" className={`${ICON} bg-[#DC2626]`}

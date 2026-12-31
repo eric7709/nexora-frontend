@@ -34,7 +34,7 @@ export default function ProductsPagination({ data, noun = 'products', onPageChan
           <Fragment key={n}>
             {i > 0 && n - pages[i - 1] > 1 && <span className="px-1 text-[12px] text-[#8A94A6]">…</span>}
             <button type="button" onClick={() => onPageChange(n)} aria-current={n === page ? 'page' : undefined}
-              className={`h-7 min-w-7 rounded-md px-1.5 text-[12px] font-bold ${n === page ? 'btn-blue text-white shadow-sm' : 'text-[#5B6475] hover:bg-slate-50'}`}>
+              className={`h-7 min-w-7 rounded-md px-1.5 text-[12px] font-bold ${n === page ? 'bg-[#2F5BEA] text-white shadow-sm' : 'text-[#5B6475] hover:bg-slate-50'}`}>
               {n}
             </button>
           </Fragment>

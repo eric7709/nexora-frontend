@@ -47,18 +47,3 @@ body::-webkit-scrollbar,
   width: 0 !important;
   height: 0 !important;
 }
-
-/* Button gradients: dark on the left, light on the right. */
-@utility btn-blue {
-  background-image: linear-gradient(to right, #1b348f, #4470ee);
-  &:hover:not(:disabled) {
-    filter: brightness(0.92);
-  }
-}
-
-@utility btn-green {
-  background-image: linear-gradient(to right, #044a2e, #0c8f57);
-  &:hover:not(:disabled) {
-    filter: brightness(0.92);
-  }
-}
