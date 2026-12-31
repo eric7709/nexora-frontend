@@ -2,6 +2,7 @@
 import { useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
+import { Pencil, Trash2, UserCheck, UserX } from 'lucide-react';
 import axios from '@/shared/utils/axiosInstance';
 import BirthdayFields from '@/shared/ui/BirthdayFields';
 import { halfBirthday } from '@/shared/utils/birthday';
@@ -14,6 +15,9 @@ import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { ROLES, roleLabel } from './roles';
 
 export type Member = { id: number; fullName: string; email: string; role: StaffRole; active: boolean; birthMonth: number | null; birthDay: number | null };
+
+const FIELD = '!h-9 !text-[12px]';
+const ICON = 'flex h-7 w-7 items-center justify-center rounded-md text-white hover:opacity-85';
 
 export default function StaffActions({ member }: { member: Member }) {
   const [open, setOpen] = useState<'edit' | 'status' | 'delete'>();
@@ -44,25 +48,33 @@ export default function StaffActions({ member }: { member: Member }) {
     run(() => axios.patch(url, { fullName: form.fullName, email: form.email, role: form.role,
       birthMonth: Number(birthday.month), birthDay: Number(birthday.day) }), 'Staff updated');
   };
-  const link = 'text-xs font-semibold hover:underline';
   const status = member.active ? 'Deactivate' : 'Reactivate';
   const cancel = <Button size="sm" variant="secondary" disabled={busy} onClick={close}>Cancel</Button>;
 
   return (
-    <div className="flex justify-end gap-3">
-      <button type="button" className={`${link} text-[#2F5BEA]`} onClick={() => { setForm(member); setBirthday({ month: String(member.birthMonth ?? ''), day: String(member.birthDay ?? '') }); setOpen('edit'); }}>Edit</button>
-      <button type="button" className={`${link} text-[#B54708]`} onClick={() => setOpen('status')}>{status}</button>
-      <button type="button" className={`${link} text-[#DC2626]`} onClick={() => setOpen('delete')}>Delete</button>
+    <div className="flex justify-end gap-1">
+      <button type="button" aria-label={`Edit ${member.fullName}`} title="Edit" className={`${ICON} bg-[#16A34A]`}
+        onClick={() => { setForm(member); setBirthday({ month: String(member.birthMonth ?? ''), day: String(member.birthDay ?? '') }); setOpen('edit'); }}>
+        <Pencil size={14} />
+      </button>
+      <button type="button" aria-label={`${status} ${member.fullName}`} title={status}
+        className={`${ICON} ${member.active ? 'bg-[#B54708]' : 'bg-[#2F5BEA]'}`} onClick={() => setOpen('status')}>
+        {member.active ? <UserX size={14} /> : <UserCheck size={14} />}
+      </button>
+      <button type="button" aria-label={`Delete ${member.fullName}`} title="Delete" className={`${ICON} bg-[#DC2626]`}
+        onClick={() => setOpen('delete')}>
+        <Trash2 size={14} />
+      </button>
 
       {open === 'edit' && (
         <Modal title="Edit staff" onClose={close}
           footer={<>{cancel}<Button size="sm" type="submit" form={`staff-${member.id}`} isLoading={busy} loadingText="Saving">Save changes</Button></>}>
           <form id={`staff-${member.id}`} onSubmit={save} className="space-y-3 text-left">
-            <Input label="Full name" required value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} />
-            <Input label="Email" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
-            <Select label="Role" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as StaffRole })}
+            <Input className={FIELD} label="Full name" required value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} />
+            <Input className={FIELD} label="Email" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+            <Select className={FIELD} label="Role" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as StaffRole })}
               options={ROLES.map((r) => ({ value: r, label: roleLabel(r) }))} />
-            <BirthdayFields month={birthday.month} day={birthday.day} onChange={(month, day) => setBirthday({ month, day })} />
+            <BirthdayFields className={FIELD} month={birthday.month} day={birthday.day} onChange={(month, day) => setBirthday({ month, day })} />
           </form>
         </Modal>
       )}
