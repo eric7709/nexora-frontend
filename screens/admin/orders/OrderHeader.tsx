@@ -14,9 +14,10 @@ export default function OrderHeader({ order }: { order: ProductionOrderResponseD
   const [modal, setModal] = useState<'issue' | 'reject' | null>(null);
   const unpaid = order.orderStatus === 'ORDER_RECEIVED';
   const open = unpaid || order.orderStatus === 'PAYMENT_ACCEPTED';
+  const canPay = can('recordPayment') && order.balance > 0 && order.orderStatus !== 'REJECTED';
 
   return (
-    <header className="space-y-3">
+    <header className="space-y-3 rounded-xl bg-white p-4 shadow-sm lg:p-5">
       <Link href="/orders" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2F5BEA] hover:underline">
         <ArrowLeft size={14} /> All orders
       </Link>
@@ -33,11 +34,16 @@ export default function OrderHeader({ order }: { order: ProductionOrderResponseD
             {order.mdCustomer && <span className="ml-2 rounded bg-[#FFF4E5] px-2 py-0.5 text-[11px] font-bold text-[#B54708]">MD’s customer</span>}
           </p>
         </div>
-        {open && (
-          <div className="flex flex-col items-end gap-1.5">
-            <div className="flex gap-2">
-              {can('rejectOrder') && (<Button size="sm" variant="secondary" onClick={() => setModal('reject')}>Reject order</Button>)}
-              {can('manageWorkOrder') && (<Button size="sm" disabled={unpaid} onClick={() => setModal('issue')}>Issue work order</Button>)}
+        {(open || canPay) && (
+          <div className="ml-auto flex flex-col items-end gap-1.5">
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              {open && can('rejectOrder') && (<Button size="sm" variant="secondary" onClick={() => setModal('reject')}>Reject order</Button>)}
+              {open && can('manageWorkOrder') && (<Button size="sm" disabled={unpaid} onClick={() => setModal('issue')}>Issue work order</Button>)}
+              {canPay && (
+                <Link href={`/payments/${order.id}`} className="rounded-xl bg-[#2F5BEA] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#244BD0]">
+                  Make a payment
+                </Link>
+              )}
             </div>
             {unpaid && can('manageWorkOrder') && <p className="text-[11px] text-[#8A94A6]">Record a payment to issue the work order.</p>}
           </div>
