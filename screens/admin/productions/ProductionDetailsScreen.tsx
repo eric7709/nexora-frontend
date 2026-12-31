@@ -17,12 +17,7 @@ import Modal from '@/shared/ui/Modal';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { CARD, money } from '../orders/format';
 import OrderBrief from '../orders/OrderBrief';
-
-function producedFor(batches: BatchResponse[], itemId: number) {
-  return batches
-    .filter((batch) => batch.productionOrderItemId === itemId && batch.status !== 'CANCELLED')
-    .reduce((sum, batch) => sum + (batch.numberProduced ?? 0), 0);
-}
+import { producedFor, saveQuantities } from './quantities';
 
 export default function ProductionDetailsScreen({ id }: { id: number }) {
   const can = useCan();
@@ -62,54 +57,6 @@ export default function ProductionDetailsScreen({ id }: { id: number }) {
       toast.error(getApiErrorMessage(error));
     } finally {
       setStarting(false);
-    }
-  };
-
-  const saveQuantities = async () => {
-    if (!order.data) return false;
-    if (created.length) {
-      toast.error('Start production before recording quantities.');
-      return false;
-    }
-
-    try {
-      for (const item of order.data.items) {
-        const related = activeBatches.filter((batch) => batch.productionOrderItemId === item.id);
-        if (!related.length) continue;
-
-        const entered = values[item.id];
-        if (entered !== undefined && entered.trim() === '') {
-          toast.error(`Enter the number produced for ${item.productName}.`);
-          return false;
-        }
-        const target = Number(entered ?? producedFor(batches, item.id));
-        const alreadyCompleted = related
-          .filter((batch) => batch.status === 'COMPLETED')
-          .reduce((sum, batch) => sum + (batch.numberProduced ?? 0), 0);
-        const planned = related.reduce((sum, batch) => sum + batch.quantity, 0);
-        if (!Number.isFinite(target) || target < alreadyCompleted || target > planned) {
-          toast.error(`Enter a produced quantity between ${alreadyCompleted} and ${planned} for ${item.productName}.`);
-          return false;
-        }
-
-        let remaining = target - alreadyCompleted;
-        for (const batch of related.filter((entry) => entry.status === 'IN_PRODUCTION')) {
-          const next = Math.min(batch.quantity, remaining);
-          remaining -= next;
-          if ((batch.numberProduced ?? 0) !== next) {
-            await updateProduction.mutateAsync({ id: batch.id, body: { numberProduced: next } });
-          }
-        }
-        if (remaining > 0) {
-          toast.error(`The produced quantity exceeds the available production runs for ${item.productName}.`);
-          return false;
-        }
-      }
-      toast.success('Production quantities saved');
-      return true;
-    } catch (error) {
-      toast.error(getApiErrorMessage(error));
-      return false;
     }
   };
 
@@ -195,7 +142,7 @@ export default function ProductionDetailsScreen({ id }: { id: number }) {
         )}
         {canRecord && can('runProduction') && (
           <form noValidate className="flex flex-col gap-3 border-b border-[#E6E9F0] p-5 sm:flex-row sm:items-end"
-            onSubmit={(event) => { event.preventDefault(); void saveQuantities(); }}>
+            onSubmit={(event) => { event.preventDefault(); void saveQuantities(order.data.items, batches, values, updateProduction.mutateAsync); }}>
             <div className="min-w-0 flex-1 space-y-3">
               {order.data.items.map((item) => {
                 const related = activeBatches.filter((batch) => batch.productionOrderItemId === item.id);

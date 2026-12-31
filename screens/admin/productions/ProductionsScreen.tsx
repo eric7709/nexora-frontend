@@ -10,6 +10,7 @@ import { CARD, money, reached } from '../orders/format';
 import ProductsPagination from '../products/ProductsPagination';
 import ProductionsFilter from './ProductionsFilter';
 import { useProductionFilters } from './useProductionFilters';
+import ProductionRowActions from './ProductionRowActions';
 
 const phase = (order: ProductionOrderResponseDTO) =>
   reached(order.orderStatus, 'PRODUCTION_COMPLETED') ? 'COMPLETED'
@@ -65,10 +66,10 @@ export default function ProductionsScreen() {
       <section className={`${CARD} overflow-hidden`}>
         <ProductionsFilter f={f} set={set} />
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[820px] text-left text-[13px]">
+          <table className="w-full min-w-[960px] text-left text-[13px]">
             <thead className="border-b border-[#E6E9F0] text-[10px] uppercase tracking-wider text-[#8A94A6]">
               <tr>
-                {['Order', 'Customer', 'Product', 'Order amount', 'Status'].map((heading) => (
+                {['Order', 'Customer', 'Product', 'Order amount', 'Status', 'Action'].map((heading) => (
                   <th key={heading} className="px-5 py-3 font-bold">{heading}</th>
                 ))}
               </tr>
@@ -89,6 +90,7 @@ export default function ProductionsScreen() {
                     <td className="px-5 py-3">
                       <span className={`whitespace-nowrap rounded px-2 py-1 text-[10px] font-bold ${badge[state]}`}>{label[state]}</span>
                     </td>
+                    <td className="px-5 py-3"><ProductionRowActions order={order} /></td>
                   </tr>
                 );
               })}

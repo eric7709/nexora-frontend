@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import ConfirmDelete from '../ConfirmDelete';
 import RowActions from '../RowActions';
 import AddCustomerModal from './AddCustomerModal';
+import { monthName } from '@/shared/utils/birthday';
 import { useDeleteCustomer } from '@/features/customer/hooks/useChangeCustomer';
 import type { UseQueryResult } from '@tanstack/react-query';
 import { Users } from 'lucide-react';
@@ -50,11 +51,12 @@ export default function CustomersTable({ query, onClear }: Props) {
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[560px] text-left text-[13px]">
+      <table className="w-full min-w-[760px] text-left text-[13px]">
         <thead className="border-b border-[#E6E9F0] text-[10px] uppercase tracking-wider text-[#8A94A6]">
           <tr>
             <th className="px-5 py-3 font-bold">Customer</th>
             <th className="px-5 py-3 font-bold">Phone</th><th className="px-5 py-3 font-bold">Email</th>
+            <th className="px-5 py-3 font-bold">Birth month</th><th className="px-5 py-3 font-bold">Birthday</th>
             <th className="px-5 py-3 text-right font-bold">Actions</th>
           </tr>
         </thead>
@@ -62,7 +64,7 @@ export default function CustomersTable({ query, onClear }: Props) {
           {isPending
             ? Array.from({ length: 6 }, (_, i) => (
                 <tr key={i}>
-                  <td colSpan={4} className="px-5 py-3">
+                  <td colSpan={6} className="px-5 py-3">
                     <div className="h-6 animate-pulse rounded-lg bg-[#EEF1F7]" />
                   </td>
                 </tr>
@@ -79,6 +81,8 @@ export default function CustomersTable({ query, onClear }: Props) {
                   </td>
                   <td className="px-5 py-3 text-[12px] text-[#5B6475]">{c.phone || <span className="text-[#8B93A5]">None</span>}</td>
                   <td className="px-5 py-3 text-[12px] text-[#5B6475]">{c.email || <span className="text-[#8B93A5]">None</span>}</td>
+                  <td className="px-5 py-3 text-[12px] text-[#5B6475]">{monthName(c.birthMonth) ?? <span className="text-[#8B93A5]">None</span>}</td>
+                  <td className="px-5 py-3 text-[12px] text-[#5B6475]">{c.birthDay ?? <span className="text-[#8B93A5]">None</span>}</td>
                   <td className="px-5 py-3">
                     {can('manageCustomers') && (<RowActions name={c.fullName} onEdit={() => setEditing(c)} onDelete={() => setDeleting(c)} />)}
                   </td>

@@ -13,6 +13,7 @@ import { staffImport } from '../shared/setupImporters';
 import StaffActions, { type Member } from './StaffActions';
 import AddStaffModal from './AddStaffModal';
 import { ROLES, roleLabel } from './roles';
+import { monthName } from '@/shared/utils/birthday';
 
 const LABEL = 'mb-1 block text-[10px] font-bold uppercase tracking-wider text-[#8A94A6]';
 
@@ -68,26 +69,30 @@ export default function StaffScreen() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[680px] text-left text-[13px]">
+            <table className="w-full min-w-[860px] text-left text-[13px]">
               <thead className="border-b border-[#E6E9F0] text-[10px] uppercase tracking-wider text-[#8A94A6]">
                 <tr>
                   <th className="px-5 py-3 font-bold">Name</th>
                   <th className="px-5 py-3 font-bold">Email</th>
                   <th className="px-5 py-3 font-bold">Role</th>
+                  <th className="px-5 py-3 font-bold">Birth month</th>
+                  <th className="px-5 py-3 font-bold">Birthday</th>
                   <th className="px-5 py-3 text-right font-bold">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EDF0F5]">
                 {isPending ? (
-                  <tr><td colSpan={4} className="px-5 py-8 text-center text-[#5B6475]">Loading staff…</td></tr>
+                  <tr><td colSpan={6} className="px-5 py-8 text-center text-[#5B6475]">Loading staff…</td></tr>
                 ) : !rows.length ? (
-                  <tr><td colSpan={4} className="px-5 py-8 text-center text-[#5B6475]">No staff match your search or role.</td></tr>
+                  <tr><td colSpan={6} className="px-5 py-8 text-center text-[#5B6475]">No staff match your search or role.</td></tr>
                 ) : (
                   rows.map((s) => (
                     <tr key={s.id} className="hover:bg-[#F8F9FF]">
                       <td className="px-5 py-3 font-semibold text-[#14213D]">{s.fullName}{!s.active && <span className="ml-2 text-[11px] font-medium text-[#B54708]">Deactivated</span>}</td>
                       <td className="px-5 py-3 text-[12px] text-[#5B6475]">{s.email}</td>
                       <td className="px-5 py-3 text-[12px] text-[#5B6475]">{roleLabel(s.role)}</td>
+                      <td className="px-5 py-3 text-[12px] text-[#5B6475]">{monthName(s.birthMonth) ?? <span className="text-[#8B93A5]">None</span>}</td>
+                      <td className="px-5 py-3 text-[12px] text-[#5B6475]">{s.birthDay ?? <span className="text-[#8B93A5]">None</span>}</td>
                       <td className="px-5 py-3"><StaffActions member={s} /></td>
                     </tr>
                   ))

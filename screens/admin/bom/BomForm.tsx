@@ -32,13 +32,19 @@ interface Props {
   extra?: boolean;
   /** The accountant already has this list, so saving only updates it. */
   sent?: boolean;
+  /** Opens an edited list with a blank line ready. */
+  addLine?: boolean;
   onDone?: () => void;
 }
 
-export default function BomForm({ orderId, bom, extra, sent, onDone }: Props) {
-  const [lines, setLines] = useState(() => bom?.items.map((i) => ({
-    materialName: i.materialName, quantity: String(i.quantity), unit: i.unit, cost: String(i.estimatedUnitCost ?? 0),
-  })) ?? [EMPTY]);
+export default function BomForm({ orderId, bom, extra, sent, addLine, onDone }: Props) {
+  const [lines, setLines] = useState(() => {
+    if (!bom) return [EMPTY];
+    const saved = bom.items.map((i) => ({
+      materialName: i.materialName, quantity: String(i.quantity), unit: i.unit, cost: String(i.estimatedUnitCost ?? 0),
+    }));
+    return addLine ? [...saved, EMPTY] : saved;
+  });
   const create = useSaveBillOfMaterials();
   const client = useQueryClient();
   const update = useMutation({

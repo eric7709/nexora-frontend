@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useSearchProductionOrders } from '@/features/productionOrder/hooks/useSearchProductionOrders';
 import { useSearchBatches } from '@/features/batch/hooks/useSearchBatches';
+import { useCan } from '@/features/auth/hooks/useCan';
+import Button from '@/shared/ui/Button';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import SearchInput from '@/shared/ui/SearchInput';
 import FilterDropdown from '../products/FilterDropdown';
-import { CARD, PROCESS, text } from '../orders/format';
+import { CARD, PROCESS, reached } from '../orders/format';
 import { useBomFilters } from './useBomFilters';
 
 const SORTS = [
@@ -21,6 +23,7 @@ const LABEL = 'mb-1 block text-[10px] font-bold uppercase tracking-wider text-[#
 export default function BomScreen() {
   const orders = useSearchProductionOrders({ limit: 200, sortBy: 'id', sortDirection: 'desc' });
   const router = useRouter();
+  const can = useCan();
   const { f, set } = useBomFilters();
   const batches = useSearchBatches({ limit: 200, sortBy: 'id', sortDirection: 'desc' });
   const term = f.search.trim().toLowerCase();
@@ -81,7 +84,7 @@ export default function BomScreen() {
           <table className="w-full min-w-[720px] text-left text-[13px]">
             <thead className="border-b border-[#EDF0F5] text-[10px] uppercase tracking-wider text-[#8A94A6]">
               <tr>
-                {['Batch', 'Order', 'Customer', 'Product', 'Quantity', 'Materials'].map((h) => (
+                {['Batch', 'Order', 'Customer', 'Product', 'Quantity', 'Action'].map((h) => (
                   <th key={h} className="px-5 py-3 font-bold">{h}</th>
                 ))}
               </tr>
@@ -107,7 +110,15 @@ export default function BomScreen() {
                       ) : batch.productName}
                     </td>
                     <td className="px-5 py-3">{batch.quantity.toLocaleString()}</td>
-                    <td className="px-5 py-3 text-[#5B6475]">{order ? text(order.orderStatus) : '—'}</td>
+                    <td className="px-5 py-3">
+                      {/* Materials can be added until production is completed. */}
+                      {can('manageBom') && order && reached(order.orderStatus, 'BATCHES_CREATED') && !reached(order.orderStatus, 'PRODUCTION_COMPLETED') ? (
+                        <Button size="sm" variant="secondary" className="whitespace-nowrap"
+                          onClick={(event) => { event.stopPropagation(); router.push(`/bom/${batch.productionOrderId}?add=1`); }}>
+                          Add materials
+                        </Button>
+                      ) : <span className="text-[#8A94A6]">—</span>}
+                    </td>
                   </tr>
                 );
               })}

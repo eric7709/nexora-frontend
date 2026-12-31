@@ -17,14 +17,15 @@ import MaterialsTable from './MaterialsTable';
 import MaterialRequestCard from '../funds/MaterialRequestCard';
 import { useMaterialRequests } from '@/features/money';
 
-export default function BomDetailsScreen({ id }: { id: number }) {
+export default function BomDetailsScreen({ id, openAdd = false }: { id: number; openAdd?: boolean }) {
   const { data: order, error } = useProductionOrder(id);
   const bom = useGetBillOfMaterialsByOrder(id);
   const move = useUpdateOrderStatus();
   const can = useCan();
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditing] = useState(openAdd);
+  const [addLine, setAddLine] = useState(openAdd);
   const [confirming, setConfirming] = useState(false);
-  const [adding, setAdding] = useState(false);
+  const [adding, setAdding] = useState(openAdd);
   const requests = useMaterialRequests(id);
   const { markPurchased, busy } = useMarkMaterialsPurchased(id);
 
@@ -70,12 +71,12 @@ export default function BomDetailsScreen({ id }: { id: number }) {
       </header>
 
       {bom.data && editing && canEdit ? (
-        <BomForm orderId={id} bom={bom.data} sent={status === 'BOM_SENT_TO_ACCOUNTANT'} onDone={() => setEditing(false)} />
+        <BomForm orderId={id} bom={bom.data} sent={status === 'BOM_SENT_TO_ACCOUNTANT'} addLine={addLine} onDone={() => setEditing(false)} />
       ) : bom.data ? (
         <section className={`${CARD} p-5 text-[13px]`}>
           <div className="mb-2 flex items-center justify-between gap-3">
             <h2 className="text-[14px] font-bold text-[#14213D]">Bill of materials</h2>
-            {canEdit && <Button size="sm" variant="secondary" onClick={() => setEditing(true)}>Edit</Button>}
+            {canEdit && <Button size="sm" variant="secondary" onClick={() => { setAddLine(false); setEditing(true); }}>Edit</Button>}
           </div>
           <MaterialsTable items={bom.data.items} requests={requests.data ?? []} />
         </section>
