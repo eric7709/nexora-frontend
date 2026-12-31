@@ -8,12 +8,14 @@ const MAX_BYTES = 5 * 1024 * 1024;
 
 interface Props {
   label?: string;
+  /** When set, uploading is locked and this explains why. */
+  lockedReason?: string;
   value: string;
   onChange: (url: string) => void;
   onBusyChange: (busy: boolean) => void;
 }
 
-export default function ReceiptUpload({ value, onChange, onBusyChange, label = 'Receipt (optional)' }: Props) {
+export default function ReceiptUpload({ value, onChange, onBusyChange, label = 'Receipt (optional)', lockedReason }: Props) {
   const [busy, setBusy] = useState(false);
 
   const upload = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -51,7 +53,13 @@ export default function ReceiptUpload({ value, onChange, onBusyChange, label = '
   return (
     <div className="sm:col-span-full">
       <span className="mb-2 block text-xs font-medium text-[#475467]">{label}</span>
-      {value ? (
+      {lockedReason ? (
+        <div className="flex flex-col items-center gap-1 rounded-lg border border-dashed border-[#E5E7EB] bg-[#F5F6F9] px-3 py-6 text-center">
+          <ImageUp size={20} aria-hidden className="text-[#98A2B3]" />
+          <span className="text-[13px] font-semibold text-[#98A2B3]">Upload locked</span>
+          <span className="text-[11px] text-[#69768C]">{lockedReason}</span>
+        </div>
+      ) : value ? (
         <div className="flex items-center gap-3 rounded-lg border border-[#E9ECF2] p-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={value} alt="Uploaded receipt" className="h-16 w-16 rounded-md object-cover" />

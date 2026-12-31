@@ -186,6 +186,10 @@ export default function NewOrderScreen() {
   const unitPrice = Number(line.price || saved?.price || 0);
   const total = Number(line.quantity || 0) * unitPrice;
   const balance = total - Number(amountPaid || 0);
+  // A receipt needs at least 70% paid, unless it is the MD's customer or the MD is entering it.
+  const canUpload =
+    mdCustomer || isMd || (total > 0 && Number(amountPaid || 0) >= minimumFirstPayment(total));
+  const receipt = canUpload ? receiptUrl : '';
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -197,7 +201,7 @@ export default function NewOrderScreen() {
       (newProduct && !line.form && 'Select a form');
     if (missing) return void toast.error(missing);
     const paid = Number(amountPaid || 0);
-    if (receiptUrl && paid <= 0) return void toast.error('Enter the amount shown on the receipt.');
+    if (receipt && paid <= 0) return void toast.error('Enter the amount shown on the receipt.');
     if (!isMd && !mdCustomer && paid > 0 && paid < minimumFirstPayment(total)) {
       return void toast.error(
         `The first payment must be at least ${money(minimumFirstPayment(total))} (70%). For less, save with no payment and ask the MD to approve it.`,
@@ -227,7 +231,7 @@ export default function NewOrderScreen() {
           pricePerUnit: line.price ? Number(line.price) : undefined,
         },
         amountPaid: Number(amountPaid || 0),
-        receiptUrl: receiptUrl || undefined,
+        receiptUrl: receipt || undefined,
         mdCustomer,
       },
       {
@@ -522,7 +526,12 @@ export default function NewOrderScreen() {
             <span className="text-[#475569]">Balance</span>
             <span className="font-bold tabular-nums text-[#1D4ED8]">{money(Math.max(balance, 0))}</span>
           </div>
-          <ReceiptUpload value={receiptUrl} onChange={setReceiptUrl} onBusyChange={setUploading} />
+          <ReceiptUpload
+            value={receiptUrl}
+            onChange={setReceiptUrl}
+            onBusyChange={setUploading}
+            lockedReason={canUpload ? undefined : 'Enter at least 70% of the total to upload a receipt.'}
+          />
           <Button
             type="submit"
             disabled={uploading}
