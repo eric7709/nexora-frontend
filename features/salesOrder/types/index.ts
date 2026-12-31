@@ -20,6 +20,7 @@ export interface SalesOrderRequest {
   salesPersonId?: number;
   receiptUrl?: string;
   mdCustomer?: boolean;
+  deliveryAddress?: string;
 }
 
 export interface ProductLine {

@@ -106,7 +106,6 @@ export default function InsightsScreen() {
           </div>
           <Button size="sm" type="submit" isLoading={ask.isPending} loadingText="Thinking">Ask</Button>
         </form>
-
         {ask.error && <p role="alert" className="text-[12px] text-[#B42318]">{getApiErrorMessage(ask.error)}</p>}
         {ask.data && !ask.isPending && (
           <div aria-live="polite" className="rounded-lg bg-[#F8F9FA] p-4">

@@ -8,7 +8,6 @@ import FilterDropdown from '../products/FilterDropdown';
 import ReceiptUpload from './ReceiptUpload';
 import { useSalesStaff } from '@/features/money';
 import { minimumFirstPayment } from './firstPayment';
-import { useCurrentStaff } from '@/features/auth/hooks/useCurrentStaff';
 import Button from '@/shared/ui/Button';
 import { useSearchCustomers } from '@/features/customer/hooks/useSearchCustomers';
 import { useSearchCompanies } from '@/features/company/hooks/useSearchCompanies';
@@ -168,7 +167,7 @@ export default function NewOrderScreen() {
   const [uploading, setUploading] = useState(false);
   const [salesPersonId, setSalesPersonId] = useState('');
   const salesStaff = useSalesStaff();
-  const isMd = useCurrentStaff().data?.role === 'MD';
+  const [deliveryAddress, setDeliveryAddress] = useState('');
 
   // A new customer has no company yet, and a new company has no products yet.
   const newCustomer = customerId === NEW;
@@ -186,9 +185,9 @@ export default function NewOrderScreen() {
   const unitPrice = Number(line.price || saved?.price || 0);
   const total = Number(line.quantity || 0) * unitPrice;
   const balance = total - Number(amountPaid || 0);
-  // A receipt needs at least 70% paid, unless it is the MD's customer or the MD is entering it.
+  // A receipt needs at least 70% paid, unless it is the MD's customer.
   const canUpload =
-    mdCustomer || isMd || (total > 0 && Number(amountPaid || 0) >= minimumFirstPayment(total));
+    mdCustomer || (total > 0 && Number(amountPaid || 0) >= minimumFirstPayment(total));
   const receipt = canUpload ? receiptUrl : '';
 
   const submit = (e: FormEvent) => {
@@ -202,7 +201,7 @@ export default function NewOrderScreen() {
     if (missing) return void toast.error(missing);
     const paid = Number(amountPaid || 0);
     if (receipt && paid <= 0) return void toast.error('Enter the amount shown on the receipt.');
-    if (!isMd && !mdCustomer && paid > 0 && paid < minimumFirstPayment(total)) {
+    if (!mdCustomer && paid > 0 && paid < minimumFirstPayment(total)) {
       return void toast.error(
         `The first payment must be at least ${money(minimumFirstPayment(total))} (70%). For less, save with no payment and ask the MD to approve it.`,
       );
@@ -233,6 +232,7 @@ export default function NewOrderScreen() {
         amountPaid: Number(amountPaid || 0),
         receiptUrl: receipt || undefined,
         mdCustomer,
+        deliveryAddress: deliveryAddress.trim() || undefined,
       },
       {
         onSuccess: (order) => {
@@ -459,6 +459,12 @@ export default function NewOrderScreen() {
                   value={line.price}
                   onChange={(e) => edit({ price: e.target.value })}
                 />
+                <Text
+                  label="Delivery address for this order (optional)"
+                  maxLength={500}
+                  value={deliveryAddress}
+                  onChange={(e) => setDeliveryAddress(e.target.value)}
+                />
               </>
             )}
           </Section>
@@ -517,7 +523,7 @@ export default function NewOrderScreen() {
               MD’s customer: you can leave this empty.
             </p>
           )}
-          {total > 0 && !isMd && !mdCustomer && (
+          {total > 0 && !mdCustomer && (
             <p className="text-[11px] text-[#69768C]">
               At least {money(minimumFirstPayment(total))} (70%), or leave empty if nothing is paid yet.
             </p>
