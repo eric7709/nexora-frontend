@@ -9,7 +9,7 @@ import type { PageResponse } from '@/features/common/types';
 import type { ProductionOrderResponseDTO } from '@/features/productionOrder/types';
 import type { WorkOrderResponse } from '@/features/workOrder/types';
 import { getApiErrorMessage, type ApiError } from '@/shared/utils/apiError';
-import { PROCESS, processTone, text } from '../orders/format';
+import { PROCESS, processTone, text, ACTION_WIDTH } from '../orders/format';
 import { day } from './format';
 
 interface Props {
@@ -66,7 +66,7 @@ export default function WorkOrdersTable({ query, onCreate }: Props) {
                       <span className="font-semibold text-[#2F5BEA]">WO-{work.id}</span>
                     ) : (
                       lookup?.data && can('manageWorkOrder') && o.orderStatus === 'PAYMENT_ACCEPTED' && (
-                        <Button size="sm" onClick={(e) => { e.stopPropagation(); onCreate(o.id); }}>
+                        <Button size="sm" className={ACTION_WIDTH} onClick={(e) => { e.stopPropagation(); onCreate(o.id); }}>
                           Create
                         </Button>
                       )

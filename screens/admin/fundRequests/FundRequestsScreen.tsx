@@ -6,7 +6,7 @@ import SearchInput from '@/shared/ui/SearchInput';
 import { useCurrentStaff } from '@/features/auth/hooks/useCurrentStaff';
 import { FUND_STATUSES, FUND_TYPES, useFundRequests, type FundRequest, type FundStatus, type FundType } from '@/features/fundRequest';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
-import { CARD, money } from '../orders/format';
+import { CARD, money, ACTION_WIDTH } from '../orders/format';
 import FilterDropdown from '../products/FilterDropdown';
 import ProductsPagination from '../products/ProductsPagination';
 import NewFundRequestModal from './NewFundRequestModal';
@@ -113,7 +113,7 @@ export default function FundRequestsScreen() {
                     {!r.proofUrl && !r.receiptUrl && <span className="text-[#8A94A6]">None</span>}
                   </td>
                   <td className="px-5 py-3 text-right">
-                    {canAnswer(r) && <Button size="sm" variant="secondary" onClick={() => setAnswering(r)}>Respond</Button>}
+                    {canAnswer(r) && <Button size="sm" variant="secondary" className={ACTION_WIDTH} onClick={() => setAnswering(r)}>Respond</Button>}
                   </td>
                 </tr>
               ))}

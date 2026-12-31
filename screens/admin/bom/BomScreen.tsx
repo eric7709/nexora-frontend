@@ -8,7 +8,7 @@ import Button from '@/shared/ui/Button';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import SearchInput from '@/shared/ui/SearchInput';
 import FilterDropdown from '../products/FilterDropdown';
-import { CARD, PROCESS, reached } from '../orders/format';
+import { CARD, PROCESS, reached, ACTION_WIDTH } from '../orders/format';
 import { useBomFilters } from './useBomFilters';
 
 const SORTS = [
@@ -113,7 +113,7 @@ export default function BomScreen() {
                     <td className="px-5 py-3">
                       {/* Materials can be added until production is completed. */}
                       {can('manageBom') && order && reached(order.orderStatus, 'BATCHES_CREATED') && !reached(order.orderStatus, 'PRODUCTION_COMPLETED') ? (
-                        <Button size="sm" variant="success" className="whitespace-nowrap"
+                        <Button size="sm" variant="success" className={ACTION_WIDTH}
                           onClick={(event) => { event.stopPropagation(); router.push(`/bom/${batch.productionOrderId}?add=1`); }}>
                           Add materials
                         </Button>

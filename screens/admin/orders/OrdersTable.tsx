@@ -7,7 +7,7 @@ import type { UseQueryResult } from '@tanstack/react-query';
 import type { PageResponse } from '@/features/common/types';
 import type { ProductionOrderResponseDTO } from '@/features/productionOrder/types';
 import { getApiErrorMessage, type ApiError } from '@/shared/utils/apiError';
-import { money } from './format';
+import { money, ACTION_WIDTH } from './format';
 
 export default function OrdersTable({ query }: { query: UseQueryResult<PageResponse<ProductionOrderResponseDTO>, ApiError> }) {
   const router = useRouter();
@@ -43,10 +43,12 @@ export default function OrdersTable({ query }: { query: UseQueryResult<PageRespo
                   <td className="px-5 py-3 font-semibold">{money(o.total)}</td>
                   <td className="px-5 py-3">{money(o.balance)}</td>
                   <td className="px-5 py-3">
-                    {o.paymentStatus === 'PAID' ? (
-                      <Button size="sm" variant="success" disabled onClick={(e) => e.stopPropagation()}>Paid</Button>
-                    ) : can('recordPayment') && o.orderStatus !== 'REJECTED' ? (
-                      <Button size="sm" className="whitespace-nowrap"
+                    {o.orderStatus === 'REJECTED' ? (
+                      <Button size="sm" variant="danger" className={ACTION_WIDTH} disabled onClick={(e) => e.stopPropagation()}>Rejected</Button>
+                    ) : o.paymentStatus === 'PAID' ? (
+                      <Button size="sm" variant="success" className={ACTION_WIDTH} disabled onClick={(e) => e.stopPropagation()}>Paid</Button>
+                    ) : can('recordPayment') ? (
+                      <Button size="sm" className={ACTION_WIDTH}
                         onClick={(e) => { e.stopPropagation(); router.push(`/payments/${o.id}`); }}>
                         Add payment
                       </Button>

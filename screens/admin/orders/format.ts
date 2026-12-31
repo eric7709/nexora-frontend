@@ -33,3 +33,5 @@ export const processTone = (p: OrderStatus) =>
     : p === 'ORDER_RECEIVED' ? 'bg-[#F1F3F9] text-[#5B6475]'
     : p === 'PRODUCTS_DELIVERED' ? 'bg-[#ECFDF3] text-[#067647]'
       : 'bg-[#E8EEFF] text-[#2F5BEA]';
+/** Every text button in a table's action column is this wide. */
+export const ACTION_WIDTH = 'w-36 whitespace-nowrap';

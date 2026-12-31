@@ -7,7 +7,7 @@ import { useSearchProductionOrders } from '@/features/productionOrder/hooks/useS
 import { useSearchWorkOrders } from '@/features/workOrder/hooks/useSearchWorkOrders';
 import { useCreateWorkOrderBatches } from '@/features/workOrder/hooks/useCreateWorkOrderBatches';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
-import { CARD } from '../orders/format';
+import { CARD, ACTION_WIDTH } from '../orders/format';
 
 export default function OrdersWithoutBatches() {
   const can = useCan();
@@ -50,7 +50,7 @@ export default function OrdersWithoutBatches() {
                   </Link>
                 </td>
                 <td className="px-5 py-3">
-                  {can('createBatch') && (<Button size="sm" disabled={!work || create.isPending}
+                  {can('createBatch') && (<Button size="sm" className={ACTION_WIDTH} disabled={!work || create.isPending}
                     title={work ? undefined : 'Issue a work order first'}
                     isLoading={!!work && create.isPending && create.variables === work.id} loadingText="Creating"
                     onClick={() => work && create.mutate(work.id, {

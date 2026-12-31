@@ -2,7 +2,7 @@ import { useRouter } from 'next/navigation';
 import Button from '@/shared/ui/Button';
 import { useCan } from '@/features/auth/hooks/useCan';
 import type { ProductionOrderResponseDTO } from '@/features/productionOrder/types';
-import { money, text } from '../orders/format';
+import { money, text, ACTION_WIDTH } from '../orders/format';
 
 export interface FundRow {
   order: ProductionOrderResponseDTO;
@@ -59,7 +59,7 @@ export default function FundsTable({ rows }: { rows: FundRow[] }) {
                   )}</td>
                 <td className="px-4 py-3 text-right">
                   {can('releaseFunds') && (waiting || pendingExtras > 0) && (
-                    <Button size="sm" onClick={(event) => { event.stopPropagation(); router.push(`/funds/${order.id}`); }}>Respond</Button>
+                    <Button size="sm" className={ACTION_WIDTH} onClick={(event) => { event.stopPropagation(); router.push(`/funds/${order.id}`); }}>Respond</Button>
                   )}
                 </td>
               </tr>

@@ -7,7 +7,7 @@ import { useMaterialRequests } from '@/features/money';
 import type { ProductionOrderResponseDTO } from '@/features/productionOrder/types';
 import type { PageResponse } from '@/features/common/types';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
-import { CARD , reached } from '../orders/format';
+import { CARD, reached, ACTION_WIDTH } from '../orders/format';
 import ProductsPagination from '../products/ProductsPagination';
 import MaterialsFilter from './MaterialsFilter';
 import { useMaterialFilters } from './useMaterialFilters';
@@ -70,7 +70,7 @@ export default function MaterialsScreen() {
                     ) : !can('buyMaterials') ? (
                       <span className="text-[11px] font-bold text-[#5B6475]">Awaiting procurement</span>
                     ) : (
-                      <Link href={`/materials/${o.id}`} className="inline-block rounded-lg bg-[#2F5BEA] px-3 py-1.5 text-xs font-semibold text-white">
+                      <Link href={`/materials/${o.id}`} className={`${ACTION_WIDTH} inline-block rounded-lg bg-[#2F5BEA] px-3 py-1.5 text-center text-xs font-semibold text-white`}>
                         {reached(o.orderStatus, 'MATERIALS_PURCHASED') ? 'Buy extra materials' : 'Mark purchased'}
                       </Link>
                     )}
