@@ -70,7 +70,7 @@ export default function MaterialsScreen() {
                     ) : !can('buyMaterials') ? (
                       <span className="text-[11px] font-bold text-[#5B6475]">Awaiting procurement</span>
                     ) : (
-                      <Link href={`/materials/${o.id}`} className={`${ACTION_WIDTH} inline-block rounded-lg bg-[#2F5BEA] px-3 py-1.5 text-center text-xs font-semibold text-white`}>
+                      <Link href={`/materials/${o.id}`} className={`${ACTION_WIDTH} inline-block rounded-lg btn-blue px-2 py-1.5 text-center text-[11px] font-semibold text-white`}>
                         {reached(o.orderStatus, 'MATERIALS_PURCHASED') ? 'Buy extra materials' : 'Mark purchased'}
                       </Link>
                     )}

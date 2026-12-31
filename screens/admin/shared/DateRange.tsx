@@ -113,7 +113,7 @@ export default function DateRange({
                   onClick={() => apply(range)}
                   className={`rounded-lg px-2.5 py-2 text-left text-xs font-medium transition ${
                     active
-                      ? 'bg-[#2563EB] text-white shadow-[0_6px_14px_-6px_rgba(37,99,235,0.5)]'
+                      ? 'btn-blue text-white shadow-[0_6px_14px_-6px_rgba(37,99,235,0.5)]'
                       : 'text-[#475569] hover:bg-blue-50 hover:text-[#1D4ED8]'
                   }`}
                 >
@@ -168,7 +168,7 @@ export default function DateRange({
                     onClick={() => pick(d)}
                     className={`h-8 rounded-lg font-medium tabular-nums transition ${
                       edge
-                        ? 'bg-[#2563EB] text-white shadow-[0_6px_12px_-6px_rgba(37,99,235,0.5)]'
+                        ? 'btn-blue text-white shadow-[0_6px_12px_-6px_rgba(37,99,235,0.5)]'
                         : inside
                           ? 'bg-blue-50 text-[#1D4ED8]'
                           : isToday

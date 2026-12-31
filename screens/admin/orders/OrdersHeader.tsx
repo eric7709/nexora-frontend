@@ -13,7 +13,7 @@ export default function OrdersHeader({ total }: { total?: number }) {
             Track payments and delivery{total !== undefined && ` (${total} total)`}.
           </p>
         </div>
-        {can('createOrder') && (<Link href="/orders/new" className="inline-flex h-8 items-center justify-center gap-2 rounded-lg bg-[#2F5BEA] px-3 text-xs font-semibold text-white hover:bg-[#2449C4]">
+        {can('createOrder') && (<Link href="/orders/new" className="inline-flex h-8 items-center justify-center gap-2 rounded-lg btn-blue px-2.5 text-[11px] font-semibold text-white">
           <Plus size={14} /> New order
         </Link>)}
       </header>

@@ -21,22 +21,22 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const VARIANTS: Record<ButtonVariant,
   string> = {
   primary:
-    'bg-[#2F5BEA] text-white hover:bg-[#2549C4] focus-visible:ring-[#2F5BEA]/30',
+    'btn-blue text-white focus-visible:ring-[#2F5BEA]/30',
   secondary:
     'border border-[#CBD0DA] bg-white text-[#14213D] hover:bg-[#F4F5F7] focus-visible:ring-[#2F5BEA]/30',
   ghost:
     'text-[#2F5BEA] hover:bg-[#E8EEFF] focus-visible:ring-[#2F5BEA]/30',
   success:
-    'bg-[#067647] text-white hover:bg-[#05603A] focus-visible:ring-[#067647]/30',
+    'btn-green text-white focus-visible:ring-[#067647]/30',
   danger:
     'bg-[#B42318] text-white hover:bg-[#912018] focus-visible:ring-[#B42318]/30',
 };
 
 const SIZES: Record<ButtonSize,
   string> = {
-  sm: 'h-8 px-3 text-xs',
-  md: 'h-11 px-4 text-sm',
-  lg: 'h-12 px-5 text-[15px]',
+  sm: 'h-8 px-2.5 text-[11px]',
+  md: 'h-10 px-3 text-xs',
+  lg: 'h-11 px-4 text-[13px]',
 };
 
 const Button = forwardRef<HTMLButtonElement,

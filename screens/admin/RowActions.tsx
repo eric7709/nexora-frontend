@@ -4,7 +4,7 @@ export default function RowActions({ name, onEdit, onDelete }: { name: string; o
   const base = 'flex h-7 w-7 items-center justify-center rounded-md ';
   return (
     <div className="flex justify-end gap-1">
-      <button type="button" onClick={onEdit} aria-label={`Edit ${name}`} title="Edit" className={`${base} hover:opacity-85`} style={{ backgroundColor: '#16A34A', color: '#FFFFFF' }}>
+      <button type="button" onClick={onEdit} aria-label={`Edit ${name}`} title="Edit" className={`${base} btn-green text-white`}>
         <Pencil size={14} />
       </button>
       <button type="button" onClick={onDelete} aria-label={`Delete ${name}`} title="Delete" className={`${base} hover:opacity-85`} style={{ backgroundColor: '#DC2626', color: '#FFFFFF' }}>

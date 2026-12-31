@@ -18,6 +18,7 @@ export default function WorkOrdersScreen() {
     search: f.search || undefined,
     deliveryStatus: (f.delivery || undefined) as OrderDeliveryStatus | undefined,
     orderStatus: (f.status || undefined) as OrderStatus | undefined,
+    awaitingWorkOrderFirst: true,
     sortBy: 'id',
     sortDirection: f.order,
     page: f.page,

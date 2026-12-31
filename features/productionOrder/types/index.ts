@@ -62,4 +62,4 @@ export interface ProductionOrderItemResponse {
   lineTotal: number;
 }
 
-export interface ProductionOrderSearchCriteria extends SearchCriteria { paymentStatus?: PaymentStatus; orderStatus?: OrderStatus; deliveryStatus?: OrderDeliveryStatus; productId?: number; customerId?: number; excludeRejected?: boolean; paidFrom?: string; paidTo?: string; exactTotal?: number; minTotal?: number; maxTotal?: number; exactPricePerUnit?: number; minPricePerUnit?: number; maxPricePerUnit?: number; }
+export interface ProductionOrderSearchCriteria extends SearchCriteria { paymentStatus?: PaymentStatus; orderStatus?: OrderStatus; deliveryStatus?: OrderDeliveryStatus; productId?: number; customerId?: number; excludeRejected?: boolean; awaitingWorkOrderFirst?: boolean; paidFrom?: string; paidTo?: string; exactTotal?: number; minTotal?: number; maxTotal?: number; exactPricePerUnit?: number; minPricePerUnit?: number; maxPricePerUnit?: number; }

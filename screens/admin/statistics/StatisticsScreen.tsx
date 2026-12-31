@@ -284,7 +284,7 @@ export default function StatisticsScreen() {
                 aria-pressed={by === k}
                 onClick={() => setBy(k)}
                 className={`rounded-full px-3.5 py-1 text-xs font-semibold capitalize transition ${by === k
-                    ? 'bg-[#2563EB] text-white shadow-[0_4px_12px_-4px_rgba(37,99,235,0.45)]'
+                    ? 'btn-blue text-white shadow-[0_4px_12px_-4px_rgba(37,99,235,0.45)]'
                     : 'text-[#475569] hover:text-[#263650]'
                   }`}
               >

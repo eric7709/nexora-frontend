@@ -40,7 +40,7 @@ export default function OrderHeader({ order }: { order: ProductionOrderResponseD
             {open && can('rejectOrder') && (<Button size="sm" variant="secondary" onClick={() => setModal('reject')}>Reject order</Button>)}
             {open && can('manageWorkOrder') && (<Button size="sm" disabled={unpaid} onClick={() => setModal('issue')}>Issue work order</Button>)}
             {canPay && (
-              <Link href={`/payments/${order.id}`} className="rounded-xl bg-[#2F5BEA] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#244BD0]">
+              <Link href={`/payments/${order.id}`} className="rounded-xl btn-blue px-3 py-2 text-xs font-semibold text-white">
                 Make a payment
               </Link>
             )}

@@ -118,7 +118,7 @@ export default function InsightsScreen() {
           <div role="group" aria-label="Question topics" className="flex gap-1 overflow-x-auto">
             {Object.keys(EXAMPLES).map((name) => (
               <button key={name} type="button" aria-pressed={topic === name} onClick={() => setTopic(name)}
-                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-semibold ${topic === name ? 'bg-[#2F5BEA] text-white' : 'text-[#5B6475] hover:bg-[#F2F5FF]'}`}>
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold ${topic === name ? 'btn-blue text-white' : 'text-[#5B6475] hover:bg-[#F2F5FF]'}`}>
                 {name}
               </button>
             ))}

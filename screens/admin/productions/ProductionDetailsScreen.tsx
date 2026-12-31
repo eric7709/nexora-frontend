@@ -156,7 +156,7 @@ export default function ProductionDetailsScreen({ id }: { id: number }) {
                 );
               })}
             </div>
-            <Button type="submit" className="!h-10 shrink-0 !text-xs" disabled={starting || completing} isLoading={updateProduction.isPending} loadingText="Saving">
+            <Button type="submit" className="!h-10 shrink-0 !text-[11px]" disabled={starting || completing} isLoading={updateProduction.isPending} loadingText="Saving">
               Save quantities
             </Button>
           </form>

@@ -60,7 +60,7 @@ export default function OrdersFilter({ f, set }: OrderFilters) {
               aria-label={`${more ? 'Hide' : 'Show'} more filters${active > 0 ? ` (${active} active)` : ''}`}
               title={more ? 'Fewer filters' : 'More filters'}
               className={`relative flex h-9 w-9 items-center justify-center rounded-full border transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#2F5BEA]/20 ${
-                more ? 'border-[#2F5BEA] bg-[#2F5BEA] text-white' : 'border-[#E3E7F0] bg-white text-[#2F5BEA] hover:border-[#B9C3DA]'
+                more ? 'border-transparent btn-blue text-white' : 'border-[#E3E7F0] bg-white text-[#2F5BEA] hover:border-[#B9C3DA]'
               }`}>
               <Filter size={15} aria-hidden="true" />
               {active > 0 && (
