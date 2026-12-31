@@ -18,6 +18,7 @@ import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { CARD, money } from '../orders/format';
 import OrderBrief from '../orders/OrderBrief';
 import { producedFor, saveQuantities } from './quantities';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 export default function ProductionDetailsScreen({ id }: { id: number }) {
   const can = useCan();
@@ -106,7 +107,7 @@ export default function ProductionDetailsScreen({ id }: { id: number }) {
         <div>
           <p className="text-[10px] font-bold uppercase tracking-wider text-[#8A94A6]">Production order</p>
           <h1 className="mt-1 text-[24px] font-extrabold tracking-tight text-[#14213D]">Order #{order.data.id}</h1>
-          <p className="mt-1 text-[13px] text-[#5B6475]">{order.data.customerName}</p>
+          <p className="mt-1 text-[13px] text-[#5B6475]"><CustomerLink id={order.data.customerId}>{order.data.customerName}</CustomerLink></p>
         </div>
         <Link href="/productions" className="text-[13px] font-semibold text-[#2F5BEA] hover:underline">Back to productions</Link>
       </header>
@@ -187,7 +188,7 @@ export default function ProductionDetailsScreen({ id }: { id: number }) {
                   return (
                     <tr key={item.id}>
                       <td className="px-5 py-3 font-semibold text-[#14213D]">{item.productName}</td>
-                      <td className="px-5 py-3">{order.data.customerName}</td>
+                      <td className="px-5 py-3"><CustomerLink id={order.data.customerId}>{order.data.customerName}</CustomerLink></td>
                       <td className="px-5 py-3">{item.quantity.toLocaleString('en-NG')}</td>
                       <td className="px-5 py-3">{money(item.lineTotal)}</td>
                       <td className="px-5 py-3">

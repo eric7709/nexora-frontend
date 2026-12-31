@@ -10,6 +10,7 @@ import SearchInput from '@/shared/ui/SearchInput';
 import FilterDropdown from '../products/FilterDropdown';
 import { CARD, PROCESS, reached, ACTION_WIDTH } from '../orders/format';
 import { useBomFilters } from './useBomFilters';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 const SORTS = [
   { value: 'id', label: 'Date created' },
@@ -102,7 +103,7 @@ export default function BomScreen() {
                     className="cursor-pointer hover:bg-[#F8F9FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#315EE8]">
                     <td className="px-5 py-3">{batch.batchNumber}</td>
                     <td className="px-5 py-3">#{batch.productionOrderId}</td>
-                    <td className="px-5 py-3">{batch.customerName}</td>
+                    <td className="px-5 py-3"><CustomerLink id={batch.customerId}>{batch.customerName}</CustomerLink></td>
                     <td className="px-5 py-3">
                       {item ? (
                         <Link href={`/products/${item.productId}`} onClick={(e) => e.stopPropagation()}

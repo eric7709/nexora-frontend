@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { ProductionOrderResponseDTO } from '@/features/productionOrder/types';
 import { money } from './format';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 const LABEL = 'text-[10px] font-bold uppercase tracking-wider text-[#8A94A6]';
 
@@ -23,7 +24,7 @@ export default function OrderBrief({ order, heading, action, children, showPayme
         {action && <div className="shrink-0">{action}</div>}
       </div>
       <p className="mt-2 text-[13px] text-[#5B6475]">
-        Customer: <span className="font-semibold text-[#14213D]">{order.customerName}</span>
+        Customer: <span className="font-semibold text-[#14213D]"><CustomerLink id={order.customerId}>{order.customerName}</CustomerLink></span>
       </p>
       {children}
       <div className="mt-4 overflow-x-auto">

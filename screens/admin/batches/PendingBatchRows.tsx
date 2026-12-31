@@ -6,6 +6,7 @@ import Button from '@/shared/ui/Button';
 import { useCreateWorkOrderBatches } from '@/features/workOrder/hooks/useCreateWorkOrderBatches';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import type { PendingOrder } from './usePendingOrders';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 /** Orders that still need batches, shown as rows of the batches table. */
 export default function PendingBatchRows({ rows }: { rows: PendingOrder[] }) {
@@ -18,7 +19,7 @@ export default function PendingBatchRows({ rows }: { rows: PendingOrder[] }) {
       <td className="px-5 py-3">
         <Link href={`/orders/${order.id}`} className="hover:underline">#{order.id}</Link>
       </td>
-      <td className="px-5 py-3">{order.customerName}</td>
+      <td className="px-5 py-3"><CustomerLink id={order.customerId}>{order.customerName}</CustomerLink></td>
       <td className="px-5 py-3">{[...new Set(order.items.map((i) => i.productName))].join(', ')}</td>
       <td className="px-5 py-3 text-[#8A94A6]">—</td>
       <td className="px-5 py-3">

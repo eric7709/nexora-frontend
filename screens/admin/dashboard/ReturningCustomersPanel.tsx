@@ -14,6 +14,7 @@ import Input from '@/shared/ui/Input';
 import { useAllOrders } from '../orders/useAllOrders';
 import { money } from '../orders/format';
 import type { ProductionOrderResponseDTO } from '@/features/productionOrder/types';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 const PANEL =
   'rounded-2xl border border-[#EDF0F5] bg-white shadow-[0_12px_28px_-14px_rgba(38,54,80,0.22)]';
@@ -174,16 +175,18 @@ export default function ReturningCustomersPanel() {
             >
               <span aria-hidden className={`block h-1 w-full bg-gradient-to-r ${accent.bar}`} />
               <div className="p-4">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpen(isOpen ? undefined : id)}
-                  className="grid w-full grid-cols-2 gap-3 text-left"
-                >
+                <div className="relative grid w-full grid-cols-2 gap-3 text-left">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-label={`Show details for ${now.customerName}`}
+                    onClick={() => setOpen(isOpen ? undefined : id)}
+                    className="absolute inset-0 z-[5]"
+                  />
                   <span className="col-span-2 flex items-start justify-between gap-2 border-b border-[#EDF0F5] pb-2.5">
                     <span className="min-w-0">
                       <span className="block truncate text-[14px] font-bold text-[#263650]">
-                        {now.customerName}
+                        <CustomerLink id={id}>{now.customerName}</CustomerLink>
                       </span>
                       <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-[#69768C]">
                         <ShoppingBag size={12} aria-hidden />
@@ -227,7 +230,7 @@ export default function ReturningCustomersPanel() {
                       </span>
                     )}
                   </span>
-                </button>
+                </div>
 
                 {isOpen && (
                   <ul className="mt-3 divide-y divide-[#EDF0F5] rounded-lg border border-[#EDF0F5] bg-[#F8F9FC] px-3 py-1 shadow-inner">

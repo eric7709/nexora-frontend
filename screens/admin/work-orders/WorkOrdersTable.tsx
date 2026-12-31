@@ -11,6 +11,7 @@ import type { WorkOrderResponse } from '@/features/workOrder/types';
 import { getApiErrorMessage, type ApiError } from '@/shared/utils/apiError';
 import { PROCESS, processTone, text, ACTION_WIDTH } from '../orders/format';
 import { day } from './format';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 interface Props {
   query: UseQueryResult<PageResponse<ProductionOrderResponseDTO>, ApiError>;
@@ -54,7 +55,7 @@ export default function WorkOrdersTable({ query, onCreate }: Props) {
                   <td className="px-5 py-3 font-semibold text-[#14213D]">
                     <Link href={href} onClick={(e) => e.stopPropagation()} className="hover:underline">#{o.id}</Link>
                   </td>
-                  <td className="px-5 py-3">{o.customerName}</td>
+                  <td className="px-5 py-3"><CustomerLink id={o.customerId}>{o.customerName}</CustomerLink></td>
                   <td className="px-5 py-3">{[...new Set(o.items.map((item) => item.productName))].join(', ')}</td>
                   <td className="px-5 py-3"><span className={`${badge} ${processTone(o.orderStatus)}`}>{PROCESS[o.orderStatus]}</span></td>
                   <td className="px-5 py-3 text-[12px] text-[#5B6475]">{text(o.deliveryStatus)}</td>

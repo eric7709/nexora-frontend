@@ -5,6 +5,7 @@ import { usePayments } from '@/features/money';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { CARD, money } from '../orders/format';
 import { TYPE_LABELS } from './labels';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 export default function PaymentDetailsScreen({ id }: { id: string }) {
   const payments = usePayments();
@@ -35,7 +36,7 @@ export default function PaymentDetailsScreen({ id }: { id: string }) {
       <header className={`${CARD} flex flex-wrap items-center justify-between gap-3 p-5`}>
         <div>
           <h1 className="text-[24px] font-extrabold tracking-tight text-[#14213D]">{money(payment.amount)}</h1>
-          <p className="mt-1 text-[13px] text-[#5B6475]">{TYPE_LABELS[payment.type]}{payment.orderId ? ` for order #${payment.orderId}` : ` to ${payment.customerName}`}</p>
+          <p className="mt-1 text-[13px] text-[#5B6475]">{TYPE_LABELS[payment.type]}{payment.orderId ? <> for order #{payment.orderId}, <CustomerLink id={payment.customerId}>{payment.customerName}</CustomerLink></> : ` to ${payment.customerName}`}</p>
         </div>
         <Link href="/payments" className="text-[13px] font-semibold text-[#2F5BEA] hover:underline">Back to payments</Link>
       </header>

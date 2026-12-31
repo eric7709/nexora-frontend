@@ -13,6 +13,7 @@ import DeliveryPaymentForm from './DeliveryPaymentForm';
 import SearchInput from '@/shared/ui/SearchInput';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { CARD, money } from '../orders/format';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 const NO_FILTERS = { search: '', from: '', to: '' };
 type Filters = typeof NO_FILTERS;
@@ -84,7 +85,7 @@ function Balances() {
                     #{o.id}
                   </td>
                   <td className="px-5 py-3">{o.items.map((i) => i.productName).join(', ')}</td>
-                  <td className="px-5 py-3">{o.customerName}</td>
+                  <td className="px-5 py-3"><CustomerLink id={o.customerId}>{o.customerName}</CustomerLink></td>
                   <td className="px-5 py-3">{money(o.amountPaid)}</td>
                   <td className="px-5 py-3">{money(o.total)}</td>
                   <td className="px-5 py-3 font-semibold text-[#14213D]">{money(o.balance)}</td>
@@ -145,7 +146,7 @@ function History() {
                   <Link href={`/payments/details/${p.id}`} onClick={(e) => e.stopPropagation()} className="hover:underline">{p.orderId ? `#${p.orderId}` : 'View'}</Link>
                 </td>
                 <td className="px-5 py-3">{p.productName}</td>
-                <td className="px-5 py-3">{p.customerName}</td>
+                <td className="px-5 py-3"><CustomerLink id={p.customerId}>{p.customerName}</CustomerLink></td>
                 <td className="px-5 py-3">{TYPE_LABELS[p.type]}
                   {p.type === 'DELIVERY' && (
                     <span className="block text-[11px] text-[#8A94A6]">{p.outgoing ? `Paid to ${p.courierName}` : 'From customer'}</span>

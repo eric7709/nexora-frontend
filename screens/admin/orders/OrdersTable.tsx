@@ -8,6 +8,7 @@ import type { PageResponse } from '@/features/common/types';
 import type { ProductionOrderResponseDTO } from '@/features/productionOrder/types';
 import { getApiErrorMessage, type ApiError } from '@/shared/utils/apiError';
 import { money, ACTION_WIDTH } from './format';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 export default function OrdersTable({ query }: { query: UseQueryResult<PageResponse<ProductionOrderResponseDTO>, ApiError> }) {
   const router = useRouter();
@@ -34,7 +35,7 @@ export default function OrdersTable({ query }: { query: UseQueryResult<PageRespo
                     {o.orderStatus === 'REJECTED' && <span className="sr-only"> (rejected)</span>}
                   </td>
                   <td className="px-5 py-3">
-                    {o.customerName}
+                    <CustomerLink id={o.customerId}>{o.customerName}</CustomerLink>
                     {o.mdCustomer && <span className="ml-2 rounded bg-[#FFF4E5] px-1.5 py-0.5 text-[10px] font-bold text-[#B54708]">MD</span>}
                   </td>
                   <td className="px-5 py-3 text-[#5B6475]">

@@ -5,7 +5,7 @@ import type { PageResponse } from '@/features/common/types';
 
 export interface SalesPerson { id: number; fullName: string }
 export interface PaymentRow {
-  id: string; orderId: number | null; type: 'CUSTOMER' | 'DELIVERY' | 'DISBURSEMENT' | 'FUND_REQUEST'; customerName: string; productName: string;
+  id: string; orderId: number | null; type: 'CUSTOMER' | 'DELIVERY' | 'DISBURSEMENT' | 'FUND_REQUEST'; customerName: string; customerId: number | null; productName: string;
   amount: number; receiptUrl: string | null; recordedBy: string | null; recordedAt: string | null; outgoing: boolean; courierName: string | null;
 }
 export interface MaterialLine { materialName: string; quantity: number; unit: string; estimatedUnitCost: number }

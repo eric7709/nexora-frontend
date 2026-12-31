@@ -12,6 +12,7 @@ import Button from '@/shared/ui/Button';
 import type { PageResponse } from '@/features/common/types';
 import type { CompanyResponseDTO } from '@/features/company/types';
 import { getApiErrorMessage, type ApiError } from '@/shared/utils/apiError';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 interface Props {
   query: UseQueryResult<PageResponse<CompanyResponseDTO>, ApiError>;
@@ -76,7 +77,7 @@ export default function CompaniesTable({ query, onClear }: Props) {
                   <td className="px-5 py-3 text-[12px] text-[#5B6475]">{c.phone || <span className="text-[#8B93A5]">None</span>}</td>
                   <td className="px-5 py-3 text-[12px] text-[#5B6475]">{c.email || <span className="text-[#8B93A5]">None</span>}</td>
                   <td className="px-5 py-3 text-[12px] text-[#5B6475]">{c.address || <span className="text-[#8B93A5]">None</span>}</td>
-                  <td className="px-5 py-3 text-[12px] text-[#5B6475]">{c.customerName || <span className="text-[#8B93A5]">None</span>}</td>
+                  <td className="px-5 py-3 text-[12px] text-[#5B6475]">{c.customerName ? <CustomerLink id={c.customerId}>{c.customerName}</CustomerLink> : <span className="text-[#8B93A5]">None</span>}</td>
                   <td className="px-5 py-3">
                     {can('manageCatalog') && (<RowActions name={c.name} onEdit={() => setEditing(c)} onDelete={() => setDeleting(c)} />)}
                   </td>

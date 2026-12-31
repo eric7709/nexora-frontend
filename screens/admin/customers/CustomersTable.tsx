@@ -13,6 +13,7 @@ import Button from '@/shared/ui/Button';
 import type { PageResponse } from '@/features/common/types';
 import type { CustomerResponseDTO } from '@/features/customer/types';
 import { getApiErrorMessage, type ApiError } from '@/shared/utils/apiError';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 /** MRS becomes "Mrs "; OTHER and empty show nothing. */
 const titleOf = (title?: string) =>
@@ -76,7 +77,7 @@ export default function CustomersTable({ query, onClear }: Props) {
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F0F4FF] text-[#2F5BEA]">
                         <Users size={14} />
                       </span>
-                      <span className="font-semibold text-[#14213D]">{titleOf(c.title)}{c.fullName}</span>
+                      <span className="font-semibold text-[#14213D]">{titleOf(c.title)}<CustomerLink id={c.id}>{c.fullName}</CustomerLink></span>
                     </div>
                   </td>
                   <td className="px-5 py-3 text-[12px] text-[#5B6475]">{c.phone || <span className="text-[#8B93A5]">None</span>}</td>

@@ -11,6 +11,7 @@ import ProductsPagination from '../products/ProductsPagination';
 import ProductionsFilter from './ProductionsFilter';
 import { useProductionFilters } from './useProductionFilters';
 import ProductionRowActions from './ProductionRowActions';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 const phase = (order: ProductionOrderResponseDTO) =>
   reached(order.orderStatus, 'PRODUCTION_COMPLETED') ? 'COMPLETED'
@@ -82,7 +83,7 @@ export default function ProductionsScreen() {
                     <td className="px-5 py-3 font-semibold text-[#14213D]">
                       <Link href={`/productions/${order.id}`} onClick={(event) => event.stopPropagation()} className="hover:underline">#{order.id}</Link>
                     </td>
-                    <td className="px-5 py-3">{order.customerName}</td>
+                    <td className="px-5 py-3"><CustomerLink id={order.customerId}>{order.customerName}</CustomerLink></td>
                     <td className="px-5 py-3">
                       {[...new Set(order.items.map((item) => item.productName))].join(', ')}
                     </td>

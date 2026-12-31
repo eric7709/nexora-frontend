@@ -11,6 +11,7 @@ import { CARD, reached, ACTION_WIDTH } from '../orders/format';
 import ProductsPagination from '../products/ProductsPagination';
 import MaterialsFilter from './MaterialsFilter';
 import { useMaterialFilters } from './useMaterialFilters';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 export default function MaterialsScreen() {
   const { f, set } = useMaterialFilters();
@@ -62,7 +63,7 @@ export default function MaterialsScreen() {
               {pageData.content.map((o) => (
                 <tr key={o.id}>
                   <td className="px-5 py-3 font-semibold text-[#14213D]">#{o.id}</td>
-                  <td className="px-5 py-3">{o.customerName}</td>
+                  <td className="px-5 py-3"><CustomerLink id={o.customerId}>{o.customerName}</CustomerLink></td>
                   <td className="px-5 py-3">{[...new Set(o.items.map((i) => i.productName))].join(', ')}</td>
                   <td className="px-5 py-3">
                     {stage(o) === 'PURCHASED' ? (

@@ -20,6 +20,7 @@ export interface ProductResponseDTO {
   companyId: number;
   companyName: string;
   customerName?: string | null;
+  customerId?: number | null;
   categoryId: number;
   categoryName: string;
   nafdacNumber?: string | null;

@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import Button from '@/shared/ui/Button';
 import axios from '@/shared/utils/axiosInstance';
 import { useCurrentStaff } from '@/features/auth/hooks/useCurrentStaff';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 type Upcoming = { key: string; name: string; type: 'staff' | 'customer'; date: string; daysLeft: number };
 
@@ -98,7 +99,7 @@ export default function BirthdayNotice() {
             <li key={b.key} style={{ animationDelay: `${0.2 + Math.min(n, 8) * 0.12}s` }}
               className="bd-rise rounded-2xl border border-[#FBCFE8] bg-white/90 p-4 shadow-[0_10px_30px_-18px_rgba(219,39,119,0.5)]">
               <p className="text-[18px] font-bold text-[#14213D]">
-                <span aria-hidden>{b.daysLeft === 0 ? '🥳 ' : '🎈 '}</span>{b.name}’s birthday is {when(b.daysLeft)}
+                <span aria-hidden>{b.daysLeft === 0 ? '🥳 ' : '🎈 '}</span>{b.type === 'customer' ? <span onClick={close}><CustomerLink id={Number(b.key.split('-')[1])}>{b.name}</CustomerLink></span> : b.name}’s birthday is {when(b.daysLeft)}
               </p>
               <p className="mt-1 text-[13px] text-[#5B6475]">
                 <span aria-hidden>{b.type === 'staff' ? '🧑‍💼 ' : '🤝 '}</span>

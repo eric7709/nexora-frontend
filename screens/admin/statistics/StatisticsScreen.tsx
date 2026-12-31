@@ -17,6 +17,7 @@ import axios from '@/shared/utils/axiosInstance';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { CARD, money } from '../orders/format';
 import DateRange, { presets } from '../shared/DateRange';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 type Row = { id: string; name: string; count: number; revenue: number };
 type Time = { name: string; count: number; hours: number };
@@ -148,7 +149,7 @@ function Change({ now, before, invert = false }: { now: number; before: number; 
   );
 }
 
-type PanelRow = {
+type PanelRow = { customerId?: number;
   key: string;
   name: string;
   value: string;
@@ -213,7 +214,7 @@ function Panel({
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="truncate font-semibold capitalize text-[#14213D]">{r.name.toLowerCase()}</span>
+                  <span className="truncate font-semibold capitalize text-[#14213D]">{r.customerId ? <CustomerLink id={r.customerId}>{r.name.toLowerCase()}</CustomerLink> : r.name.toLowerCase()}</span>
                   <span className="shrink-0 text-[12px] font-semibold tabular-nums text-[#5B6475]">{r.value}</span>
                 </div>
                 <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#E9EDF5]">
@@ -343,6 +344,7 @@ export default function StatisticsScreen() {
                   rows={top.map((r) => ({
                     key: r.id,
                     name: r.name,
+                    customerId: key === 'customers' ? Number(r.id) : undefined,
                     value: `${r.count} · ${money(r.revenue)}`,
                     share: top[0][by] ? (r[by] / top[0][by]) * 100 : 0,
                     extra: (

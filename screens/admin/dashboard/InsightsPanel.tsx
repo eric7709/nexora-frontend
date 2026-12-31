@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import axios from '@/shared/utils/axiosInstance';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { money } from '../orders/format';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 const PANEL =
   'rounded-2xl border border-[#EDF0F5] bg-white shadow-[0_8px_20px_-14px_rgba(38,54,80,0.18)]';
@@ -244,17 +245,16 @@ export default function InsightsPanel({ from, to }: { from: string; to: string }
               <ul className="mt-2 divide-y divide-[#EDF0F5] text-[12px]">
                 {rows.map(([o, value]) => (
                   <li key={o.orderId}>
-                    <Link
-                      href={`/orders/${o.orderId}`}
-                      className="flex items-center justify-between gap-3 rounded-lg px-1.5 py-2 transition hover:bg-[#EEF3FF] hover:text-[#315EE8]"
+                    <div
+                      className="relative flex items-center justify-between gap-3 rounded-lg px-1.5 py-2 transition hover:bg-[#EEF3FF] hover:text-[#315EE8]"
                     >
                       <span className="truncate font-medium text-[#263650]">
-                        #{o.orderId} · {o.customer}
+                        <Link href={`/orders/${o.orderId}`} className="after:absolute after:inset-0">#{o.orderId}</Link> · <CustomerLink id={o.customerId}>{o.customer}</CustomerLink>
                       </span>
                       <span className={`shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold tabular-nums ${pill}`}>
                         {value}
                       </span>
-                    </Link>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -284,15 +284,14 @@ export default function InsightsPanel({ from, to }: { from: string; to: string }
           <ul className="mt-3 divide-y divide-[#EDF0F5] rounded-xl border border-[#EDF0F5] bg-[#FAFBFD] px-3 text-[12px]">
             {data.carriedOver.slice(0, 10).map((o) => (
               <li key={o.orderId}>
-                <Link
-                  href={`/orders/${o.orderId}`}
-                  className="flex justify-between gap-3 py-2 transition hover:text-[#315EE8]"
+                <div
+                  className="relative flex justify-between gap-3 py-2 transition hover:text-[#315EE8]"
                 >
                   <span className="truncate font-medium text-[#263650]">
-                    #{o.orderId} · {o.customer}
+                    <Link href={`/orders/${o.orderId}`} className="after:absolute after:inset-0">#{o.orderId}</Link> · <CustomerLink id={o.customerId}>{o.customer}</CustomerLink>
                   </span>
                   <span className="font-semibold tabular-nums text-[#263650]">{money(o.sales)}</span>
-                </Link>
+                </div>
               </li>
             ))}
           </ul>
@@ -307,7 +306,7 @@ export default function InsightsPanel({ from, to }: { from: string; to: string }
               <li key={id} className="py-2">
                 <span className="flex justify-between gap-3">
                   <span className="truncate font-medium text-[#263650]">
-                    {c.name} · Orders: {c.orders}
+                    <CustomerLink id={id}>{c.name}</CustomerLink> · Orders: {c.orders}
                   </span>
                   <span className="shrink-0 font-semibold tabular-nums text-[#263650]">
                     {money(c.revenue)} · {pct}%

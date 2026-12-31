@@ -3,6 +3,7 @@ import Button from '@/shared/ui/Button';
 import { useCan } from '@/features/auth/hooks/useCan';
 import type { ProductionOrderResponseDTO } from '@/features/productionOrder/types';
 import { money, text, ACTION_WIDTH } from '../orders/format';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 export interface FundRow {
   order: ProductionOrderResponseDTO;
@@ -48,7 +49,7 @@ export default function FundsTable({ rows }: { rows: FundRow[] }) {
                     </p>
                   ))}
                 </td>
-                <td className="px-4 py-3">{order.customerName}</td>
+                <td className="px-4 py-3"><CustomerLink id={order.customerId}>{order.customerName}</CustomerLink></td>
                 <td className="px-4 py-3">{quantity.toLocaleString('en-NG')}</td>
                 <td className="px-4 py-3 font-semibold">{amount === undefined ? '…' : money(amount)}</td>
                 <td className="px-4 py-3">{money(order.total)}</td>

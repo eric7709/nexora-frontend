@@ -7,8 +7,9 @@ import Button from '@/shared/ui/Button';
 import Input from '@/shared/ui/Input';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { CARD } from '../orders/format';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
-type Alert = { orderId: number; customer: string; step: string; level: 'LATE' | 'DUE_SOON' | 'STUCK'; reason: string };
+type Alert = { orderId: number; customerId: number; customer: string; step: string; level: 'LATE' | 'DUE_SOON' | 'STUCK'; reason: string };
 const LEVELS = {
   LATE: ['Late', 'bg-[#FEF3F2] text-[#B42318]'],
   DUE_SOON: ['Due soon', 'bg-[#FFFAEB] text-[#B54708]'],
@@ -139,13 +140,13 @@ export default function InsightsScreen() {
         <ul className="divide-y divide-[#EDF0F5]">
           {delays.data?.map((a) => (
             <li key={a.orderId}>
-              <Link href={`/orders/${a.orderId}`} className="flex items-center justify-between gap-3 py-3 hover:bg-[#F8F9FF]">
+              <div className="relative flex items-center justify-between gap-3 py-3 hover:bg-[#F8F9FF]">
                 <div>
-                  <p className="text-[13px] font-semibold text-[#14213D]">Order #{a.orderId}, {a.customer}</p>
+                  <p className="text-[13px] font-semibold text-[#14213D]"><Link href={`/orders/${a.orderId}`} className="after:absolute after:inset-0">Order #{a.orderId}</Link>, <CustomerLink id={a.customerId}>{a.customer}</CustomerLink></p>
                   <p className="text-[11px] text-[#667085]">{a.reason}. Now at: {a.step}.</p>
                 </div>
                 <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${LEVELS[a.level][1]}`}>{LEVELS[a.level][0]}</span>
-              </Link>
+              </div>
             </li>
           ))}
         </ul>

@@ -13,6 +13,7 @@ import Button from '@/shared/ui/Button';
 import type { PageResponse } from '@/features/common/types';
 import type { ProductResponseDTO } from '@/features/product/types';
 import { getApiErrorMessage, type ApiError } from '@/shared/utils/apiError';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 interface Props {
   query: UseQueryResult<PageResponse<ProductResponseDTO>, ApiError>;
@@ -78,7 +79,7 @@ export default function ProductsTable({ query, onClear }: Props) {
                           <Link href={`/products/${p.id}`} className="font-semibold text-[#14213D] hover:underline">{p.productName}</Link>
                         </div>
                       </td>
-                      <td className="px-5 py-3 text-[#5B6475]">{p.customerName ?? '—'}</td>
+                      <td className="px-5 py-3 text-[#5B6475]">{p.customerName ? <CustomerLink id={p.customerId}>{p.customerName}</CustomerLink> : '—'}</td>
                       <td className="px-5 py-3 text-[#414B5F]">{p.companyName}</td>
                       <td className="px-5 py-3">
                         {p.categoryName ? (

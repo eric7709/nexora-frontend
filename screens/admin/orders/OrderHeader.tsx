@@ -8,6 +8,7 @@ import RejectOrderModal from './RejectOrderModal';
 import Button from '@/shared/ui/Button';
 import type { ProductionOrderResponseDTO } from '@/features/productionOrder/types';
 import { PROCESS, processTone } from './format';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 export default function OrderHeader({ order }: { order: ProductionOrderResponseDTO }) {
   const can = useCan();
@@ -30,7 +31,7 @@ export default function OrderHeader({ order }: { order: ProductionOrderResponseD
             </span>
           </div>
           <p className="text-[13px] text-[#5B6475]">
-            {order.customerName}
+            <CustomerLink id={order.customerId}>{order.customerName}</CustomerLink>
             {order.mdCustomer && <span className="ml-2 rounded bg-[#FFF4E5] px-2 py-0.5 text-[11px] font-bold text-[#B54708]">MD’s customer</span>}
           </p>
           {unpaid && can('manageWorkOrder') && <p className="text-[11px] text-[#8A94A6]">Record a payment to issue the work order.</p>}

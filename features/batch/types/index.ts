@@ -10,6 +10,7 @@ export interface BatchResponse {
   productionOrderItemId: number;
   productName: string;
   customerName: string;
+  customerId: number;
   batchDate: string;
   quantity: number;
   numberProduced: number;

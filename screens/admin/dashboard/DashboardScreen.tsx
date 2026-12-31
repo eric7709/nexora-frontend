@@ -10,10 +10,11 @@ import DateRange, { day } from '../shared/DateRange';
 import axios from '@/shared/utils/axiosInstance';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { money } from '../orders/format';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 const PANEL = 'rounded-2xl border border-[#EDF0F5] bg-white shadow-[0_8px_20px_-14px_rgba(38,54,80,0.18)]';
 
-type Due = { orderId: number; customer: string; product: string; quantity: number };
+type Due = { orderId: number; customerId: number; customer: string; product: string; quantity: number };
 type Dashboard = { orders: number; sales: number; paymentCount: number; paymentTotal: number; toDeliver: Due[]; toStart: Due[] };
 
 type StatCardKey = 'sales' | 'orders' | 'payments' | 'deliver' | 'start';
@@ -127,9 +128,8 @@ function DueList({ title, rows, accent }: { title: string; rows: Due[]; accent: 
       <ul className="mt-3.5 space-y-2 text-[13px]">
         {rows.map((r, i) => (
           <li key={i}>
-            <Link
-              href={`/orders/${r.orderId}`}
-              className={`flex items-center gap-3 rounded-xl border p-3 transition duration-200 hover:-translate-y-0.5 ${rowSurface}`}
+            <div
+              className={`relative flex items-center gap-3 rounded-xl border p-3 transition duration-200 hover:-translate-y-0.5 ${rowSurface}`}
             >
               <span className={`min-w-14 rounded-lg px-2.5 py-2 text-center text-[12px] font-semibold tabular-nums ${badgeTone}`}>
                 {r.quantity.toLocaleString('en-NG')}
@@ -137,10 +137,10 @@ function DueList({ title, rows, accent }: { title: string; rows: Due[]; accent: 
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold text-[#263650]">{r.product}</span>
                 <span className="text-[11px] text-[#69768C]">
-                  {r.customer} · Order #{r.orderId}
+                  <CustomerLink id={r.customerId}>{r.customer}</CustomerLink> · <Link href={`/orders/${r.orderId}`} className="after:absolute after:inset-0">Order #{r.orderId}</Link>
                 </span>
               </span>
-            </Link>
+            </div>
           </li>
         ))}
       </ul>

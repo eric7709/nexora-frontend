@@ -8,6 +8,7 @@ import { getApiErrorMessage, type ApiError } from '@/shared/utils/apiError';
 import PendingBatchRows from './PendingBatchRows';
 import type { PendingOrder } from './usePendingOrders';
 import BatchStatusBadge from './BatchStatusBadge';
+import CustomerLink from '@/shared/ui/CustomerLink';
 
 const note = 'p-8 text-center text-[13px] text-[#8A94A6]';
 
@@ -39,7 +40,7 @@ export default function BatchesTable({ query, pending }: Props) {
                   <Link href={`/batches/${b.id}`} onClick={(e) => e.stopPropagation()} className="hover:underline">{b.batchNumber}</Link>
                 </td>
                 <td className="px-5 py-3">#{b.productionOrderId}</td>
-                <td className="px-5 py-3">{b.customerName}</td>
+                <td className="px-5 py-3"><CustomerLink id={b.customerId}>{b.customerName}</CustomerLink></td>
                 <td className="px-5 py-3">
                   {b.productName}
                 </td>
