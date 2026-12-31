@@ -9,6 +9,7 @@ import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { CARD, money } from '../orders/format';
 import FilterDropdown from '../products/FilterDropdown';
 import ProductsPagination from '../products/ProductsPagination';
+import FundRequestDetailsModal from './FundRequestDetailsModal';
 import NewFundRequestModal from './NewFundRequestModal';
 import RespondModal from './RespondModal';
 import { useFundRequestFilters } from './useFundRequestFilters';
@@ -29,6 +30,7 @@ export default function FundRequestsScreen() {
   const reviewer = me?.role === 'MD' || me?.role === 'ACCOUNTANT';
   const [adding, setAdding] = useState(false);
   const [answering, setAnswering] = useState<FundRequest | null>(null);
+  const [viewing, setViewing] = useState<FundRequest | null>(null);
   const { filters, update, clear } = useFundRequestFilters();
   const query = useFundRequests({
     page: filters.page,
@@ -94,15 +96,13 @@ export default function FundRequestsScreen() {
                 <tr key={r.id} className="hover:bg-[#F8F9FF]">
                   <td className="px-5 py-3 text-[12px]">{new Date(r.createdAt).toLocaleDateString('en-NG')}</td>
                   <td className="px-5 py-3 font-semibold text-[#14213D]">{r.requesterName}</td>
-                  <td className="max-w-xs px-5 py-3">
-                    <p className="font-semibold text-[#14213D]">{FUND_TYPES[r.type]}</p>
-                    <p className="text-[12px] text-[#5B6475]">{r.description}</p>
-                    {r.reference && <p className="text-[11px] text-[#8A94A6]">Ref: {r.reference}</p>}
-                  </td>
                   <td className="px-5 py-3">
-                    <p className="font-semibold text-[#14213D]">{money(r.amount)}</p>
-                    {r.paidAmount !== null && <p className="text-[11px] text-[#067647]">Sent {money(r.paidAmount)}</p>}
+                    <button type="button" title={r.description} onClick={() => setViewing(r)} className="block w-64 text-left">
+                      <span className="block font-semibold text-[#14213D]">{FUND_TYPES[r.type]}</span>
+                      <span className="block truncate text-[12px] text-[#5B6475] hover:text-[#2F5BEA] hover:underline">{r.description}</span>
+                    </button>
                   </td>
+                  <td className="px-5 py-3 font-semibold text-[#14213D]">{money(r.amount)}</td>
                   <td className="px-5 py-3">
                     <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${TONES[r.status]}`}>{FUND_STATUSES[r.status]}</span>
                     {r.rejectionReason && <p className="mt-1 text-[11px] text-[#B42318]">{r.rejectionReason}</p>}
@@ -133,6 +133,7 @@ export default function FundRequestsScreen() {
 
       {adding && <NewFundRequestModal onClose={() => setAdding(false)} />}
       {answering && <RespondModal request={answering} onClose={() => setAnswering(null)} />}
+      {viewing && <FundRequestDetailsModal request={viewing} onClose={() => setViewing(null)} />}
     </main>
   );
 }
