@@ -9,10 +9,10 @@ import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { CARD, money } from '../orders/format';
 import FilterDropdown from '../products/FilterDropdown';
 import ProductsPagination from '../products/ProductsPagination';
-import FundRequestDetailsModal from './FundRequestDetailsModal';
 import NewFundRequestModal from './NewFundRequestModal';
 import RespondModal from './RespondModal';
 import { useFundRequestFilters } from './useFundRequestFilters';
+import FundRequestDetailsModal from './FundRequestDetailsModal';
 
 const LABEL = 'mb-1 block text-[10px] font-bold uppercase tracking-wider text-[#8A94A6]';
 const DATE = 'h-9 w-full rounded-lg border border-[#EDF0F5] bg-white px-3 text-[12px] text-[#14213D] outline-none focus:ring-2 focus:ring-[#2F5BEA]/15';
