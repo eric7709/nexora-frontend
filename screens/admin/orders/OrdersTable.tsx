@@ -1,7 +1,6 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useCan } from '@/features/auth/hooks/useCan';
 import type { UseQueryResult } from '@tanstack/react-query';
 import type { PageResponse } from '@/features/common/types';
 import type { ProductionOrderResponseDTO } from '@/features/productionOrder/types';
@@ -11,7 +10,6 @@ import { PROCESS, TONE, money, processTone, text } from './format';
 export default function OrdersTable({ query }: { query: UseQueryResult<PageResponse<ProductionOrderResponseDTO>, ApiError> }) {
   const router = useRouter();
   const rows = query.data?.content ?? [];
-  const canPay = useCan()('recordPayment');
 
   return (
     <>
@@ -19,7 +17,7 @@ export default function OrdersTable({ query }: { query: UseQueryResult<PageRespo
           <table className="w-full min-w-[760px] text-left text-[13px]">
             <thead className="border-b border-[#E6E9F0] text-[10px] uppercase tracking-wider text-[#8A94A6]">
               <tr>
-                {['Order', 'Customer', 'Product', 'Total', 'Balance', 'Payment', 'Status', ...(canPay ? ['Action'] : [])].map((h) => (
+                {['Order', 'Customer', 'Product', 'Total', 'Balance', 'Payment', 'Status'].map((h) => (
                   <th key={h} className="px-5 py-3 font-bold">{h}</th>
                 ))}
               </tr>
@@ -52,16 +50,6 @@ export default function OrdersTable({ query }: { query: UseQueryResult<PageRespo
                       {PROCESS[o.orderStatus]}
                     </span>
                   </td>
-                  {canPay && (
-                    <td className="px-5 py-3">
-                      {o.balance > 0 && o.orderStatus !== 'REJECTED' && (
-                        <Link href={`/payments/${o.id}`} onClick={(e) => e.stopPropagation()}
-                          className="inline-block whitespace-nowrap rounded-lg bg-[#2F5BEA] px-3 py-1.5 text-[12px] font-semibold text-white hover:bg-[#244BD0]">
-                          Make payment
-                        </Link>
-                      )}
-                    </td>
-                  )}
                 </tr>
               ))}
             </tbody>
