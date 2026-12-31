@@ -113,7 +113,7 @@ export default function BomScreen() {
                     <td className="px-5 py-3">
                       {/* Materials can be added until production is completed. */}
                       {can('manageBom') && order && reached(order.orderStatus, 'BATCHES_CREATED') && !reached(order.orderStatus, 'PRODUCTION_COMPLETED') ? (
-                        <Button size="sm" variant="secondary" className="whitespace-nowrap"
+                        <Button size="sm" variant="success" className="whitespace-nowrap"
                           onClick={(event) => { event.stopPropagation(); router.push(`/bom/${batch.productionOrderId}?add=1`); }}>
                           Add materials
                         </Button>

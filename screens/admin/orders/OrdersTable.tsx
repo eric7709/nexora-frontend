@@ -1,14 +1,17 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useCan } from '@/features/auth/hooks/useCan';
+import Button from '@/shared/ui/Button';
 import type { UseQueryResult } from '@tanstack/react-query';
 import type { PageResponse } from '@/features/common/types';
 import type { ProductionOrderResponseDTO } from '@/features/productionOrder/types';
 import { getApiErrorMessage, type ApiError } from '@/shared/utils/apiError';
-import { TONE, money, text } from './format';
+import { money } from './format';
 
 export default function OrdersTable({ query }: { query: UseQueryResult<PageResponse<ProductionOrderResponseDTO>, ApiError> }) {
   const router = useRouter();
+  const can = useCan();
   const rows = query.data?.content ?? [];
 
   return (
@@ -17,7 +20,7 @@ export default function OrdersTable({ query }: { query: UseQueryResult<PageRespo
           <table className="w-full min-w-[760px] text-left text-[13px]">
             <thead className="border-b border-[#E6E9F0] text-[10px] uppercase tracking-wider text-[#8A94A6]">
               <tr>
-                {['Order', 'Customer', 'Product', 'Total', 'Balance', 'Payment'].map((h) => (
+                {['Order', 'Customer', 'Product', 'Total', 'Balance', 'Action'].map((h) => (
                   <th key={h} className="px-5 py-3 font-bold">{h}</th>
                 ))}
               </tr>
@@ -40,7 +43,14 @@ export default function OrdersTable({ query }: { query: UseQueryResult<PageRespo
                   <td className="px-5 py-3 font-semibold">{money(o.total)}</td>
                   <td className="px-5 py-3">{money(o.balance)}</td>
                   <td className="px-5 py-3">
-                    <span className={`rounded px-2 py-0.5 text-[10px] font-bold ${TONE[o.paymentStatus]}`}>{text(o.paymentStatus)}</span>
+                    {o.paymentStatus === 'PAID' ? (
+                      <Button size="sm" variant="success" disabled onClick={(e) => e.stopPropagation()}>Paid</Button>
+                    ) : can('recordPayment') && o.orderStatus !== 'REJECTED' ? (
+                      <Button size="sm" className="whitespace-nowrap"
+                        onClick={(e) => { e.stopPropagation(); router.push(`/payments/${o.id}`); }}>
+                        Add payment
+                      </Button>
+                    ) : <span className="text-[#8A94A6]">—</span>}
                   </td>
                 </tr>
               ))}

@@ -66,7 +66,7 @@ export default function WorkOrdersTable({ query, onCreate }: Props) {
                       <span className="font-semibold text-[#2F5BEA]">WO-{work.id}</span>
                     ) : (
                       lookup?.data && can('manageWorkOrder') && o.orderStatus === 'PAYMENT_ACCEPTED' && (
-                        <Button size="sm" variant="secondary" onClick={(e) => { e.stopPropagation(); onCreate(o.id); }}>
+                        <Button size="sm" onClick={(e) => { e.stopPropagation(); onCreate(o.id); }}>
                           Create
                         </Button>
                       )

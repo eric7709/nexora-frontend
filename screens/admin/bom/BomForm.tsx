@@ -134,7 +134,7 @@ export default function BomForm({ orderId, bom, extra, sent, addLine, onDone }: 
       ))}
       <datalist id="material-names">{prices.map((p) => <option key={p.id} value={p.name} />)}</datalist>
       <div className="flex justify-between pt-2">
-        <Button size="sm" variant="secondary" onClick={() => setLines([...lines, EMPTY])}>Add material</Button>
+        <Button size="sm" variant="success" onClick={() => setLines([...lines, EMPTY])}>Add material</Button>
         <div className="flex gap-2">
         {(bom || extra) && <Button size="sm" variant="secondary" onClick={onDone}>Cancel</Button>}
         <Button size="sm" type="submit" isLoading={save.isPending || request.isPending} loadingText={sent ? 'Saving' : 'Sending'}>{sent ? 'Save changes' : 'Send to accountant'}</Button>

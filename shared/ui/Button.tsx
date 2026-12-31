@@ -5,7 +5,7 @@ type ReactNode
 } from 'react';
 import { Loader2 } from 'lucide-react';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'success';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -26,6 +26,8 @@ const VARIANTS: Record<ButtonVariant,
     'border border-[#CBD0DA] bg-white text-[#14213D] hover:bg-[#F4F5F7] focus-visible:ring-[#2F5BEA]/30',
   ghost:
     'text-[#2F5BEA] hover:bg-[#E8EEFF] focus-visible:ring-[#2F5BEA]/30',
+  success:
+    'bg-[#067647] text-white hover:bg-[#05603A] focus-visible:ring-[#067647]/30',
   danger:
     'bg-[#B42318] text-white hover:bg-[#912018] focus-visible:ring-[#B42318]/30',
 };

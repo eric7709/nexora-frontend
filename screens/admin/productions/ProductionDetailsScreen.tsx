@@ -123,7 +123,7 @@ export default function ProductionDetailsScreen({ id }: { id: number }) {
           </div>
           <div className="flex flex-wrap gap-2">
             {can('runProduction') && created.length > 0 && (
-              <Button size="sm" disabled={starting || completing || updateStatus.isPending} isLoading={starting} loadingText="Starting" onClick={startProduction}>
+              <Button size="sm" variant="success" disabled={starting || completing || updateStatus.isPending} isLoading={starting} loadingText="Starting" onClick={startProduction}>
                 Start production
               </Button>
             )}

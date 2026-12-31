@@ -58,11 +58,11 @@ export default function ProductionRowActions({ order }: { order: ProductionOrder
     // Clicks in here (including the modal) must not open the row.
     <div onClick={(event) => event.stopPropagation()}>
       {created.length ? (
-        <Button size="sm" className="whitespace-nowrap" isLoading={starting} loadingText="Starting" disabled={starting} onClick={start}>
+        <Button size="sm" variant="success" className="whitespace-nowrap" isLoading={starting} loadingText="Starting" disabled={starting} onClick={start}>
           Start production
         </Button>
       ) : (
-        <Button size="sm" variant="secondary" className="whitespace-nowrap" onClick={() => { setValues({}); setOpen(true); }}>
+        <Button size="sm" className="whitespace-nowrap" onClick={() => { setValues({}); setOpen(true); }}>
           Update quantity
         </Button>
       )}

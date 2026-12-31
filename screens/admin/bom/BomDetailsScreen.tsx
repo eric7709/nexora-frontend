@@ -88,7 +88,7 @@ export default function BomDetailsScreen({ id, openAdd = false }: { id: number; 
 
       {can('manageBom') && bom.data && (status === 'PAYMENT_DISBURSED' || status === 'MATERIALS_PURCHASED' || status === 'PRODUCTION_STARTED') && (
         adding ? <BomForm orderId={id} extra onDone={() => setAdding(false)} />
-          : <Button size="sm" variant="secondary" onClick={() => setAdding(true)}>Add materials</Button>
+          : <Button size="sm" variant="success" onClick={() => setAdding(true)}>Add materials</Button>
       )}
       {!!requests.data?.length && <h2 className="px-1 pt-2 text-[14px] font-bold text-[#14213D]">Extra requests sent to the accountant</h2>}
       {requests.data?.map((r) => <MaterialRequestCard key={r.id} request={r} canPurchase />)}
