@@ -118,11 +118,11 @@ const Section = ({
   const hasBody = Children.toArray(children).length > 0;
 
   return (
-    <section className={`${CARD} relative overflow-hidden`}>
-      <span
-        aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${style.strip}`}
-      />
+    <section className={`${CARD} relative`}>
+      {/* Only the coloured line is clipped, so dropdowns can open past the card. */}
+      <span aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
+        <span className={`absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${style.strip}`} />
+      </span>
       <div className={`flex flex-wrap items-center gap-3 px-6 pt-5 ${hasBody ? '' : 'pb-5'}`}>
         <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl ${style.badge}`}>
           <Icon size={15} aria-hidden />
