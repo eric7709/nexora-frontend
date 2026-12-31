@@ -10,6 +10,7 @@ const ACTIONS = {
   runProduction: ["PRODUCTION_MANAGER", "FACTORY"],
   manageBom: ["PRODUCTION_MANAGER"],
   buyMaterials: ["PROCUREMENT"],
+  releaseFunds: ["ACCOUNTANT"],
   recordPayment: ["ACCOUNTANT", "OPERATIONS"],
   manageCatalog: ["OPERATIONS"],
   manageCustomers: ["OPERATIONS", "SALES"],

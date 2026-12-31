@@ -9,6 +9,7 @@ import { useGetBillOfMaterialsByOrder } from '@/features/billOfMaterials/hooks/u
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { useMaterialRequests } from '@/features/money';
 import MaterialRequestCard from './MaterialRequestCard';
+import RejectFundsModal from './RejectFundsModal';
 import OrderBrief from '../orders/OrderBrief';
 import ReceiptUpload from '../orders/ReceiptUpload';
 import { CARD, money } from '../orders/format';
@@ -30,6 +31,7 @@ export default function FundRespondScreen({ id }: { id: number }) {
   const requests = useMaterialRequests(id);
   const [receipt, setReceipt] = useState('');
   const [uploading, setUploading] = useState(false);
+  const [rejecting, setRejecting] = useState(false);
 
   if (!order || !bom.data) {
     const failure = error ?? bom.error;
@@ -48,28 +50,20 @@ export default function FundRespondScreen({ id }: { id: number }) {
     <main className="min-h-full w-full space-y-4 p-3 lg:p-5">
       <section className={`${CARD} p-5 text-[13px]`}>
         <OrderBrief order={order} heading="Funds for" showPaymentSummary={false}>
+          <dl className="mt-2 space-y-1 text-[13px] text-[#5B6475]">
+            {[['Amount paid', money(order.amountPaid)], ['Balance', money(order.balance)]].map(([label, amount]) => (
+              <div key={label} className="flex gap-1">
+                <dt>{label}:</dt>
+                <dd className="font-semibold text-[#14213D]">{amount}</dd>
+              </div>
+            ))}
+          </dl>
           {order.fundReceiptUrl && (
             <span className="mt-3 inline-flex rounded-full bg-[#ECFDF3] px-3 py-1 text-[11px] font-bold text-[#067647]">
               Payment disbursed
             </span>
           )}
         </OrderBrief>
-      </section>
-
-      <section className={`${CARD} p-5`}>
-        <h2 className="text-[16px] font-bold text-[#14213D]">Payment summary</h2>
-        <div className="mt-4 flex w-full flex-row flex-nowrap justify-between gap-2">
-          {[
-            ['Paid', money(order.amountPaid)],
-            ['Balance', money(order.balance)],
-            ['Delivery', money(order.deliveryFee)],
-          ].map(([label, amount]) => (
-            <div key={label} className="flex min-w-0 flex-1 flex-col items-center rounded-lg bg-[#F8F9FC] px-2 py-3 text-center">
-              <p className="text-[11px] font-medium text-[#8A94A6]">{label}</p>
-              <p className="mt-1 whitespace-nowrap text-[15px] font-bold text-[#14213D]">{amount}</p>
-            </div>
-          ))}
-        </div>
       </section>
 
       <section className={`${CARD} overflow-hidden p-5`}>
@@ -117,6 +111,26 @@ export default function FundRespondScreen({ id }: { id: number }) {
       </section>
       {[...(requests.data ?? [])].sort((a, b) => a.id - b.id).map((r) => <MaterialRequestCard key={r.id} request={r} canRespond />)}
       {requests.error && <p role="alert" className={`${CARD} p-5 text-[13px] text-[#B42318]`}>{getApiErrorMessage(requests.error)}</p>}
+      {order.orderStatus === 'BOM_SENT_TO_ACCOUNTANT' ? (
+        <section className={`${CARD} space-y-3 p-5 text-[13px]`}>
+            <p className="text-[#5B6475]">Transfer the money, upload the receipt, then confirm.</p>
+            <ReceiptUpload label="Transfer receipt (required)" value={receipt} onChange={setReceipt} onBusyChange={setUploading} />
+            <Button fullWidth disabled={!receipt || uploading} isLoading={release.isPending} loadingText="Sending" onClick={send}>
+              Confirm money sent
+            </Button>
+            <Button variant="danger" fullWidth disabled={release.isPending || uploading} onClick={() => setRejecting(true)}>
+              Reject
+            </Button>
+        </section>
+      ) : !order.fundReceiptUrl ? (
+        <section className={`${CARD} p-5 text-[13px]`}>
+          {order.orderStatus === 'BOM_PREPARED' && order.fundRejectionReason ? (
+            <p className="text-[#B42318]">Rejected: {order.fundRejectionReason}. Waiting for the production manager to send it again.</p>
+          ) : (
+            <p className="text-[#5B6475]">This order is not waiting for funds.</p>
+          )}
+        </section>
+      ) : null}
       {receiptUrl && (
         <section className={`${CARD} p-5`}>
           <div className="mb-4 pb-1">
@@ -138,19 +152,7 @@ export default function FundRespondScreen({ id }: { id: number }) {
           </div>
         </section>
       )}
-      {order.orderStatus === 'BOM_SENT_TO_ACCOUNTANT' ? (
-        <section className={`${CARD} space-y-3 p-5 text-[13px]`}>
-            <p className="text-[#5B6475]">Transfer the money, upload the receipt, then confirm.</p>
-            <ReceiptUpload label="Transfer receipt (required)" value={receipt} onChange={setReceipt} onBusyChange={setUploading} />
-            <Button fullWidth disabled={!receipt || uploading} isLoading={release.isPending} loadingText="Sending" onClick={send}>
-              Confirm money sent
-            </Button>
-        </section>
-      ) : !order.fundReceiptUrl ? (
-        <section className={`${CARD} p-5 text-[13px]`}>
-          <p className="text-[#5B6475]">This order is not waiting for funds.</p>
-        </section>
-      ) : null}
+      {rejecting && <RejectFundsModal id={id} onClose={() => setRejecting(false)} />}
     </main>
   );
 }

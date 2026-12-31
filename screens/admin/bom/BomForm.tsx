@@ -30,10 +30,12 @@ interface Props {
   bom?: BillOfMaterialsResponse;
   /** Adds materials after the money was sent, as a new request to the accountant. */
   extra?: boolean;
+  /** The accountant already has this list, so saving only updates it. */
+  sent?: boolean;
   onDone?: () => void;
 }
 
-export default function BomForm({ orderId, bom, extra, onDone }: Props) {
+export default function BomForm({ orderId, bom, extra, sent, onDone }: Props) {
   const [lines, setLines] = useState(() => bom?.items.map((i) => ({
     materialName: i.materialName, quantity: String(i.quantity), unit: i.unit, cost: String(i.estimatedUnitCost ?? 0),
   })) ?? [EMPTY]);
@@ -71,7 +73,7 @@ export default function BomForm({ orderId, bom, extra, onDone }: Props) {
       },
       {
         onSuccess: () => {
-          toast.success('Bill of materials saved');
+          toast.success(sent ? 'Changes saved' : 'Sent to accountant');
           onDone?.();
         },
         onError: (error: unknown) => toast.error(getApiErrorMessage(error)),
@@ -129,7 +131,7 @@ export default function BomForm({ orderId, bom, extra, onDone }: Props) {
         <Button size="sm" variant="secondary" onClick={() => setLines([...lines, EMPTY])}>Add material</Button>
         <div className="flex gap-2">
         {(bom || extra) && <Button size="sm" variant="secondary" onClick={onDone}>Cancel</Button>}
-        <Button size="sm" type="submit" isLoading={save.isPending || request.isPending} loadingText="Saving">{extra ? 'Send to accountant' : 'Save'}</Button>
+        <Button size="sm" type="submit" isLoading={save.isPending || request.isPending} loadingText={sent ? 'Saving' : 'Sending'}>{sent ? 'Save changes' : 'Send to accountant'}</Button>
         </div>
       </div>
     </form>

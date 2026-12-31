@@ -2,6 +2,8 @@
 
 import { useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
+import BirthdayFields from '@/shared/ui/BirthdayFields';
+import { halfBirthday } from '@/shared/utils/birthday';
 import Button from '@/shared/ui/Button';
 import Input from '@/shared/ui/Input';
 import Modal from '@/shared/ui/Modal';
@@ -36,6 +38,8 @@ export default function AddCustomerModal({ customer, onClose }: Props) {
     fullName: customer?.fullName ?? '',
     phone: customer?.phone ?? '',
     email: customer?.email ?? '',
+    birthMonth: String(customer?.birthMonth ?? ''),
+    birthDay: String(customer?.birthDay ?? ''),
   });
   const [nameError, setNameError] = useState('');
   const create = useCreateCustomer();
@@ -52,11 +56,15 @@ export default function AddCustomerModal({ customer, onClose }: Props) {
     const fullName = form.fullName.trim();
     if (!fullName) return setNameError('Enter the customer’s full name.');
 
+    if (halfBirthday(form.birthMonth, form.birthDay)) return void toast.error('Choose both the birthday month and day.');
+
     const body = {
       title: (form.title || undefined) as CustomerTitle | undefined,
       fullName,
       phone: form.phone.trim(),
       email: form.email.trim(),
+      birthMonth: Number(form.birthMonth) || undefined,
+      birthDay: Number(form.birthDay) || undefined,
     };
     const options = {
       onSuccess: () => {
@@ -124,6 +132,8 @@ export default function AddCustomerModal({ customer, onClose }: Props) {
           className={FIELD}
           onChange={(e) => set('email', e.target.value)}
         />
+        <BirthdayFields className={FIELD} month={form.birthMonth} day={form.birthDay}
+          onChange={(birthMonth, birthDay) => setForm((current) => ({ ...current, birthMonth, birthDay }))} />
       </form>
     </Modal>
   );

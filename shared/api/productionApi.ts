@@ -207,6 +207,11 @@ export const productionOrderApi = {
       )
       .then((response) => response.data),
 
+  rejectFunds: (id: number, reason: string) =>
+    axios
+      .patch<ProductionOrderResponseDTO>(`/api/production-orders/${id}/reject-funds`, { reason })
+      .then((response) => response.data),
+
   approveLowDeposit: (id: number) =>
     axios
       .patch<ProductionOrderResponseDTO>(`/api/production-orders/${id}/approve-low-deposit`)

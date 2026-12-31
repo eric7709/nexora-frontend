@@ -19,9 +19,9 @@ export default function FundsScreen() {
   const { f, set } = useFundFilters();
   const requests = useMaterialRequests().data ?? [];
   const all = useSearchProductionOrders({ limit: 200, sortBy: 'id', sortDirection: 'desc' });
-  // Waiting for funds, or already paid out with a receipt.
+  // Waiting for funds, rejected, or already paid out with a receipt.
   const orders = (all.data?.content ?? []).filter((o) =>
-    o.orderStatus === 'BOM_SENT_TO_ACCOUNTANT' || requests.some((r) => r.orderId === o.id) || (reached(o.orderStatus, 'PAYMENT_DISBURSED') && o.fundReceiptUrl));
+    o.orderStatus === 'BOM_SENT_TO_ACCOUNTANT' || (o.orderStatus === 'BOM_PREPARED' && o.fundRejectionReason) || requests.some((r) => r.orderId === o.id) || (reached(o.orderStatus, 'PAYMENT_DISBURSED') && o.fundReceiptUrl));
   const boms = useQueries({
     queries: orders.map((o) => ({
       queryKey: ['billOfMaterials', 'getByOrder', o.id],

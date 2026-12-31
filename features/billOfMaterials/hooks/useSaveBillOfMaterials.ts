@@ -12,7 +12,7 @@ export const useSaveBillOfMaterials = () => {
 
   return useMutation<BillOfMaterialsResponse, ApiError, SaveBillOfMaterialsRequest>({
     mutationFn: (payload: SaveBillOfMaterialsRequest) => bomApi.save(payload),
-    // Saving also moves the order to BOM_PREPARED, so refetch the order too.
+    // Saving also sends the list to the accountant, so refetch the order too.
     onSuccess: () => Promise.all([
       queryClient.invalidateQueries({ queryKey: ["billOfMaterials"] }),
       queryClient.invalidateQueries({ queryKey: ["production-orders"] }),

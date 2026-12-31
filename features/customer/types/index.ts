@@ -9,6 +9,8 @@ export interface CustomerResponseDTO {
   fullName: string;
   phone: string;
   email: string;
+  birthMonth: number | null;
+  birthDay: number | null;
 }
 
 export interface CustomerRequestDTO {
@@ -16,6 +18,8 @@ export interface CustomerRequestDTO {
   fullName: string;
   phone: string;
   email: string;
+  birthMonth?: number;
+  birthDay?: number;
 }
 
 export interface CustomerSearchCriteria extends SearchCriteria { fullName?: string; phone?: string; email?: string; title?: CustomerTitle; }

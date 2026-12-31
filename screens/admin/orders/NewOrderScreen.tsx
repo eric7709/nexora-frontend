@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, Building2, CheckCircle2, ClipboardList, Package, User, UserCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import FilterDropdown from '../products/FilterDropdown';
+import { dayOptions, fitDay, halfBirthday, monthOptions } from '@/shared/utils/birthday';
 import ReceiptUpload from './ReceiptUpload';
 import { useSalesStaff } from '@/features/money';
 import { minimumFirstPayment } from './firstPayment';
@@ -157,7 +158,7 @@ export default function NewOrderScreen() {
   const [customerId, setCustomerId] = useState('');
   const [companyId, setCompanyId] = useState('');
   const [productId, setProductId] = useState('');
-  const [customer, setCustomer] = useState({ title: 'MR', fullName: '', phone: '', email: '' });
+  const [customer, setCustomer] = useState({ title: 'MR', fullName: '', phone: '', email: '', birthMonth: '', birthDay: '' });
   const [company, setCompany] = useState({ name: '', address: '', email: '', phone: '' });
   const [productName, setProductName] = useState('');
   const [line, setLine] = useState(emptyLine);
@@ -185,32 +186,33 @@ export default function NewOrderScreen() {
   const unitPrice = Number(line.price || saved?.price || 0);
   const total = Number(line.quantity || 0) * unitPrice;
   const balance = total - Number(amountPaid || 0);
-  // A receipt needs at least 70% paid, unless it is the MD's customer.
-  const canUpload =
-    mdCustomer || (total > 0 && Number(amountPaid || 0) >= minimumFirstPayment(total));
+  const paid = Number(amountPaid || 0);
+  // Compared in kobo so decimal rounding cannot block an exact payment.
+  const overpaid = Math.round(paid * 100) > Math.round(total * 100);
+  const belowMinimum = !mdCustomer && paid > 0 && paid < minimumFirstPayment(total);
+  // A receipt needs at least 70% paid (unless it is the MD's customer) and never more than the total.
+  const canUpload = !overpaid && (mdCustomer || (total > 0 && paid >= minimumFirstPayment(total)));
   const receipt = canUpload ? receiptUrl : '';
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (uploading) return;
+    if (uploading || overpaid || belowMinimum) return;
     const missing =
       (!customerId && 'Select a customer') ||
       (!newCustomer && !companyId && 'Select a company') ||
       (!newCompany && !productId && 'Select a product') ||
       (newProduct && !line.form && 'Select a form');
     if (missing) return void toast.error(missing);
-    const paid = Number(amountPaid || 0);
-    if (receipt && paid <= 0) return void toast.error('Enter the amount shown on the receipt.');
-    if (!mdCustomer && paid > 0 && paid < minimumFirstPayment(total)) {
-      return void toast.error(
-        `The first payment must be at least ${money(minimumFirstPayment(total))} (70%). For less, save with no payment and ask the MD to approve it.`,
-      );
+    if (newCustomer && halfBirthday(customer.birthMonth, customer.birthDay)) {
+      return void toast.error('Choose both the birthday month and day.');
     }
+    if (receipt && paid <= 0) return void toast.error('Enter the amount shown on the receipt.');
     create.mutate(
       {
         salesPersonId: salesPersonId ? Number(salesPersonId) : undefined,
         ...(newCustomer
-          ? { newCustomer: { ...customer, title: customer.title as CustomerTitle } }
+          ? { newCustomer: { ...customer, title: customer.title as CustomerTitle,
+              birthMonth: Number(customer.birthMonth) || undefined, birthDay: Number(customer.birthDay) || undefined } }
           : { customerId: Number(customerId) }),
         ...(newCompany ? { newCompany: company } : { companyId: Number(companyId) }),
         product: {
@@ -318,6 +320,18 @@ export default function NewOrderScreen() {
                   required
                   value={customer.email}
                   onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
+                />
+                <Pick
+                  label="Birthday month (optional)"
+                  value={customer.birthMonth}
+                  options={monthOptions}
+                  onChange={(birthMonth) => setCustomer({ ...customer, birthMonth, birthDay: fitDay(birthMonth, customer.birthDay) })}
+                />
+                <Pick
+                  label="Birthday day"
+                  value={customer.birthDay}
+                  options={dayOptions(customer.birthMonth)}
+                  onChange={(birthDay) => setCustomer({ ...customer, birthDay })}
                 />
               </>
             )}
@@ -517,6 +531,11 @@ export default function NewOrderScreen() {
             value={amountPaid}
             onChange={(e) => setAmountPaid(e.target.value)}
           />
+          {overpaid && (
+            <p role="alert" className="text-[11px] font-semibold text-[#B42318]">
+              Amount paid cannot be more than the total of {money(total)}.
+            </p>
+          )}
           {mdCustomer && (
             <p className="flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-2 text-[11px] font-semibold text-[#067647] ring-1 ring-emerald-200/80">
               <CheckCircle2 size={13} aria-hidden />
@@ -536,11 +555,13 @@ export default function NewOrderScreen() {
             value={receiptUrl}
             onChange={setReceiptUrl}
             onBusyChange={setUploading}
-            lockedReason={canUpload ? undefined : 'Enter at least 70% of the total to upload a receipt.'}
+            lockedReason={canUpload ? undefined
+              : overpaid ? 'The amount paid is more than the total.'
+              : 'Enter at least 70% of the total to upload a receipt.'}
           />
           <Button
             type="submit"
-            disabled={uploading}
+            disabled={uploading || overpaid || belowMinimum}
             fullWidth
             isLoading={create.isPending}
             loadingText="Creating…"

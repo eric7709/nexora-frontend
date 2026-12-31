@@ -3,6 +3,8 @@ import { useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
 import axios from '@/shared/utils/axiosInstance';
+import BirthdayFields from '@/shared/ui/BirthdayFields';
+import { halfBirthday } from '@/shared/utils/birthday';
 import Button from '@/shared/ui/Button';
 import Input from '@/shared/ui/Input';
 import Modal from '@/shared/ui/Modal';
@@ -15,6 +17,7 @@ export default function AddStaffModal({ onClose }: { onClose: () => void }) {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [role, setRole] = useState<StaffRole>('SALES');
+  const [birthday, setBirthday] = useState({ month: '', day: '' });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const client = useQueryClient();
@@ -23,10 +26,12 @@ export default function AddStaffModal({ onClose }: { onClose: () => void }) {
     e.preventDefault();
     if (busy) return;
     if (!fullName.trim() || !email.trim()) return setError('Enter a full name and an email.');
+    if (halfBirthday(birthday.month, birthday.day)) return setError('Choose both the birthday month and day.');
     setBusy(true);
     setError('');
     try {
-      await axios.post('/api/auth/staff', { fullName: fullName.trim(), email: email.trim(), role });
+      await axios.post('/api/auth/staff', { fullName: fullName.trim(), email: email.trim(), role,
+        birthMonth: Number(birthday.month) || undefined, birthDay: Number(birthday.day) || undefined });
       toast.success(`Account created for ${fullName.trim()}`);
       await client.invalidateQueries({ queryKey: ['staff'] });
       onClose();
@@ -49,6 +54,8 @@ export default function AddStaffModal({ onClose }: { onClose: () => void }) {
         <Input className="!h-9 !text-[12px]" label="Email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         <Select className="!h-9 !text-[12px]" label="Role" value={role} onChange={(e) => setRole(e.target.value as StaffRole)}
           options={ROLES.map((r) => ({ value: r, label: roleLabel(r) }))} />
+        <BirthdayFields className="!h-9 !text-[12px]" month={birthday.month} day={birthday.day}
+          onChange={(month, day) => setBirthday({ month, day })} />
         {error && <p role="alert" className="text-[12px] text-[#B42318]">{error}</p>}
       </form>
     </Modal>

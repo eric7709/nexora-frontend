@@ -63,11 +63,14 @@ export default function BomDetailsScreen({ id }: { id: number }) {
                 : null
           }>
           <p className="mt-1 text-[13px] text-[#5B6475]">Status: {text(status)}</p>
+          {status === 'BOM_PREPARED' && order.fundRejectionReason && (
+            <p role="alert" className="mt-2 text-[13px] font-semibold text-[#B42318]">Rejected by accountant: {order.fundRejectionReason}</p>
+          )}
         </OrderBrief>
       </header>
 
       {bom.data && editing && canEdit ? (
-        <BomForm orderId={id} bom={bom.data} onDone={() => setEditing(false)} />
+        <BomForm orderId={id} bom={bom.data} sent={status === 'BOM_SENT_TO_ACCOUNTANT'} onDone={() => setEditing(false)} />
       ) : bom.data ? (
         <section className={`${CARD} p-5 text-[13px]`}>
           <div className="mb-2 flex items-center justify-between gap-3">

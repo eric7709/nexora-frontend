@@ -3,6 +3,8 @@ import { useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { useQueryClient } from '@tanstack/react-query';
 import axios from '@/shared/utils/axiosInstance';
+import BirthdayFields from '@/shared/ui/BirthdayFields';
+import { halfBirthday } from '@/shared/utils/birthday';
 import Button from '@/shared/ui/Button';
 import Input from '@/shared/ui/Input';
 import Modal from '@/shared/ui/Modal';
@@ -11,11 +13,12 @@ import type { StaffRole } from '@/features/enums/types';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
 import { ROLES, roleLabel } from './roles';
 
-export type Member = { id: number; fullName: string; email: string; role: StaffRole; active: boolean };
+export type Member = { id: number; fullName: string; email: string; role: StaffRole; active: boolean; birthMonth: number | null; birthDay: number | null };
 
 export default function StaffActions({ member }: { member: Member }) {
   const [open, setOpen] = useState<'edit' | 'status' | 'delete'>();
   const [form, setForm] = useState(member);
+  const [birthday, setBirthday] = useState({ month: '', day: '' });
   const [busy, setBusy] = useState(false);
   const client = useQueryClient();
   const close = () => !busy && setOpen(undefined);
@@ -36,7 +39,10 @@ export default function StaffActions({ member }: { member: Member }) {
   const url = `/api/staff/${member.id}`;
   const save = (e: FormEvent) => {
     e.preventDefault();
-    run(() => axios.patch(url, { fullName: form.fullName, email: form.email, role: form.role }), 'Staff updated');
+    if (halfBirthday(birthday.month, birthday.day)) return void toast.error('Choose both the birthday month and day.');
+    // Zero for both removes a saved birthday.
+    run(() => axios.patch(url, { fullName: form.fullName, email: form.email, role: form.role,
+      birthMonth: Number(birthday.month), birthDay: Number(birthday.day) }), 'Staff updated');
   };
   const link = 'text-xs font-semibold hover:underline';
   const status = member.active ? 'Deactivate' : 'Reactivate';
@@ -44,7 +50,7 @@ export default function StaffActions({ member }: { member: Member }) {
 
   return (
     <div className="flex justify-end gap-3">
-      <button type="button" className={`${link} text-[#2F5BEA]`} onClick={() => { setForm(member); setOpen('edit'); }}>Edit</button>
+      <button type="button" className={`${link} text-[#2F5BEA]`} onClick={() => { setForm(member); setBirthday({ month: String(member.birthMonth ?? ''), day: String(member.birthDay ?? '') }); setOpen('edit'); }}>Edit</button>
       <button type="button" className={`${link} text-[#B54708]`} onClick={() => setOpen('status')}>{status}</button>
       <button type="button" className={`${link} text-[#DC2626]`} onClick={() => setOpen('delete')}>Delete</button>
 
@@ -56,6 +62,7 @@ export default function StaffActions({ member }: { member: Member }) {
             <Input label="Email" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
             <Select label="Role" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as StaffRole })}
               options={ROLES.map((r) => ({ value: r, label: roleLabel(r) }))} />
+            <BirthdayFields month={birthday.month} day={birthday.day} onChange={(month, day) => setBirthday({ month, day })} />
           </form>
         </Modal>
       )}

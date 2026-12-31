@@ -41,6 +41,7 @@ export interface ProductionOrderResponseDTO {
   productionStartDate: string | null;
   productionEndDate: string | null;
   rejectionReason: string | null;
+  fundRejectionReason: string | null;
   lowDepositApproved: boolean;
   mdCustomer: boolean;
   salesPersonName: string | null;

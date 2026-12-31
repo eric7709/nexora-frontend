@@ -5,6 +5,7 @@ import { Banknote, Factory, LayoutDashboard, ShoppingCart, Truck, Wallet, type L
 import { useQuery } from '@tanstack/react-query';
 import ReturningCustomersPanel from './ReturningCustomersPanel';
 import InsightsPanel from './InsightsPanel';
+import BirthdayNotice from './BirthdayNotice';
 import DateRange, { day } from '../shared/DateRange';
 import axios from '@/shared/utils/axiosInstance';
 import { getApiErrorMessage } from '@/shared/utils/apiError';
@@ -175,6 +176,7 @@ export default function DashboardScreen() {
 
   return (
     <main className="min-h-full space-y-4 bg-[#F7F8FB] p-3 lg:p-5">
+      <BirthdayNotice />
       <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E5EAF3] bg-white px-5 py-4 shadow-[0_8px_20px_-14px_rgba(38,54,80,0.16)]">
         <div className="flex items-center gap-3">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-50 text-[#2563EB] ring-1 ring-blue-200/80">

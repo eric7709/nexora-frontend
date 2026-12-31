@@ -17,6 +17,8 @@ export interface StaffRegistrationRequest {
   fullName: string;
   email: string;
   role: StaffRole;
+  birthMonth?: number;
+  birthDay?: number;
 }
 
 export interface StaffProfileResponse {
