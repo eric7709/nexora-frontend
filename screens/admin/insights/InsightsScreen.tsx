@@ -14,10 +14,70 @@ const LEVELS = {
   DUE_SOON: ['Due soon', 'bg-[#FFFAEB] text-[#B54708]'],
   STUCK: ['Stuck', 'bg-[#EEF2FF] text-[#2F5BEA]'],
 };
-const EXAMPLES = ['Which orders are stuck?', 'How much did we spend on airtime this month?', 'Who still owes us money?'];
+const EXAMPLES: Record<string, string[]> = {
+  Sales: [
+    'Compare sales people for last month',
+    'Who sold the most this month?',
+    'Who sold the least this month?',
+    'What is the total value of orders today?',
+    'What is the total value of orders this week?',
+    'What is the total value of orders this month?',
+    'Compare this month’s sales with last month’s',
+    'Compare sales people for this year',
+    'What is the average order value this month?',
+    'Which orders have no sales person recorded?',
+  ],
+  Customers: [
+    'Who still owes us money?',
+    'How much are customers owing in total?',
+    'Which customer owes the most?',
+    'Who are our biggest customers this year?',
+    'Which sales person has the most unpaid balance?',
+    'Which orders this month are fully paid?',
+    'Which orders from last month still have a balance?',
+    'How much of this month’s order value has been paid?',
+  ],
+  Money: [
+    'How much money came in today?',
+    'How much money came in this week?',
+    'How much money came in this month?',
+    'How much did we pay out this month?',
+    'Compare money in and out for last month',
+    'Compare money received this month and last month',
+    'How much was sent out for materials this month?',
+    'How much came in from delivery payments this month?',
+    'How much did we pay couriers this month?',
+  ],
+  Spending: [
+    'How much did we spend on airtime this month?',
+    'How much did we spend on transport this month?',
+    'How much did we spend on supplies this month?',
+    'How much did we refund to staff this month?',
+    'Which fund requests are still pending?',
+    'How many fund requests were rejected this month?',
+    'Which staff requested the most money this month?',
+    'Compare staff spending this month and last month',
+    'What were the biggest fund requests this month?',
+  ],
+  Orders: [
+    'Which orders are stuck?',
+    'Which orders are late?',
+    'Which orders are due soon?',
+    'Which orders are in production now?',
+    'Which orders are waiting for payment?',
+    'Which orders are waiting for a work order?',
+    'Which orders were delivered this month?',
+    'Which orders were rejected this month?',
+    'How many orders did we get this week?',
+    'Which products were ordered this month?',
+    'Which orders came in today?',
+    'What should I follow up on today?',
+  ],
+};
 
 export default function InsightsScreen() {
   const [question, setQuestion] = useState('');
+  const [topic, setTopic] = useState('Sales');
   const delays = useQuery<Alert[]>({
     queryKey: ['delays'],
     queryFn: () => axios.get<Alert[]>('/api/insights/delays').then((r) => r.data),
@@ -46,11 +106,7 @@ export default function InsightsScreen() {
           </div>
           <Button size="sm" type="submit" isLoading={ask.isPending} loadingText="Thinking">Ask</Button>
         </form>
-        <div className="flex flex-wrap gap-2">
-          {EXAMPLES.map((text) => (
-            <Button key={text} size="sm" variant="secondary" disabled={ask.isPending} onClick={() => send(text)}>{text}</Button>
-          ))}
-        </div>
+
         {ask.error && <p role="alert" className="text-[12px] text-[#B42318]">{getApiErrorMessage(ask.error)}</p>}
         {ask.data && !ask.isPending && (
           <div aria-live="polite" className="rounded-lg bg-[#F8F9FA] p-4">
@@ -58,6 +114,22 @@ export default function InsightsScreen() {
             <p className="mt-2 text-[11px] text-[#8A94A6]">Written by AI. Check important figures before acting.</p>
           </div>
         )}
+
+        <div className="border-t border-[#EDF0F5] pt-3">
+          <div role="group" aria-label="Question topics" className="flex gap-1 overflow-x-auto">
+            {Object.keys(EXAMPLES).map((name) => (
+              <button key={name} type="button" aria-pressed={topic === name} onClick={() => setTopic(name)}
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[12px] font-semibold ${topic === name ? 'bg-[#2F5BEA] text-white' : 'text-[#5B6475] hover:bg-[#F2F5FF]'}`}>
+                {name}
+              </button>
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {EXAMPLES[topic].map((text) => (
+              <Button key={text} size="sm" variant="secondary" disabled={ask.isPending} onClick={() => send(text)}>{text}</Button>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section className={`${CARD} p-5`}>
