@@ -24,9 +24,11 @@ export default function OrdersTable({ query }: { query: UseQueryResult<PageRespo
             </thead>
             <tbody className="divide-y divide-[#EDF0F5]">
               {rows.map((o) => (
-                <tr key={o.id} onClick={() => router.push(`/orders/${o.id}`)} className="cursor-pointer hover:bg-[#F8F9FF]">
+                <tr key={o.id} onClick={() => router.push(`/orders/${o.id}`)} title={o.orderStatus === 'REJECTED' ? 'Rejected order' : undefined}
+                  className={`cursor-pointer ${o.orderStatus === 'REJECTED' ? 'bg-[#FEF3F2] hover:bg-[#FEE4E2]' : 'hover:bg-[#F8F9FF]'}`}>
                   <td className="px-5 py-3 font-semibold text-[#14213D]">
                     <Link href={`/orders/${o.id}`} onClick={(e) => e.stopPropagation()} className="hover:underline">#{o.id}</Link>
+                    {o.orderStatus === 'REJECTED' && <span className="sr-only"> (rejected)</span>}
                   </td>
                   <td className="px-5 py-3">
                     {o.customerName}
